@@ -16,4 +16,36 @@ Then I can create a global color cue based on that variable:
       (global-color-cue
       (params/build-color-param sample-show :s 100 :l 50 :h :knob-1)))
 
-TODO: Implement MIDI spy tool to help with this.
+> TODO: Implement MIDI spy tool to help with this.
+
+## Syncing to MIDI Clock
+
+Many DJ mixers automatically send MIDI clock pulses to help synchronize to their BPM. Pioneer’s Nexus mixers send MIDI clock over both their physical MIDI connection, and over USB if you are connected that way, conveniently. But they offer far more useful sync information over the Ethernet port via Pro DJ Link packets, which Afterglow can also process.
+
+If you are using a mixer or DJ software like Traktor which supports only MIDI clock sync, it is a lot better than nothing! Here is how to take advantage of it.
+
+> TODO: Explain how to set Traktor up to send MIDI clock.
+
+Once you have your MIDI clock pulses reaching the system on which Afterglow is running, start Afterglow. Because of limitations inherent in the Java MIDI API, only MIDI devices which were connected when the program started are available to it. Then, assuming you have only one device sending MIDI clock, you can just execute:
+
+    (show/sync-to-external-clock sample-show
+                                 (afterglow.midi/sync-to-midi-clock))
+
+If there is ambiguity about which device’s MIDI clocks you want to process, Afterglow will complain. Resolve that by passing a substring which uniquely matches the name or description of the MIDI device that you want to sync to:
+
+    (show/sync-to-external-clock sample-show
+                                 (afterglow.midi/sync-to-midi-clock "traktor"))
+
+From then on, as the BPM of that device changes, Afterglow will track it automatically. To check on the sync status, you can invoke:
+
+    (show/sync-status sample-show)
+    ; -> {:type :midi, :status "Running, clock pulse buffer is full."}
+    ; -> {:type :dj-link, :status "Network problems? No DJ Link packets received."}
+
+To shut down the syncing, just call `sync-to-external-clock` with no sync source:
+
+    (show/sync-to-external-clock sample-show)
+    (show/sync-status sample-show)
+    ; -> {:type :manual}
+
+
