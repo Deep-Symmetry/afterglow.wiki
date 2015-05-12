@@ -2,7 +2,7 @@ These examples assume you are in a Clojure REPL with Afterglow loaded, in the na
 
 # Oscillator Effects
 
-A basic oscillated hue effect which cycles through all colors over one bar of the show metronome.
+Here is one way to create a basic oscillated hue effect which cycles through all colors over one bar of the show metronome:
 
     (def hue-param (params/build-oscillated-param
       sample-show (oscillators/sawtooth-bar) :max 360))
