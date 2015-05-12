@@ -1,6 +1,6 @@
 These examples assume you are in a Clojure REPL with Afterglow loaded, in the namespace `afterglow.examples`. This is the default namespace you get if you check out the project and run `lein repl`.
 
-# Oscillator Effects
+## Oscillator Effects
 
 Here is one way to create a basic oscillated hue effect which cycles through all colors over one bar of the show metronome:
 
