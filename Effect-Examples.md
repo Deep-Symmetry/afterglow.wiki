@@ -18,7 +18,7 @@ You can set up separate metronomes as show variables, so that effect timing can 
 
     (show/set-variable sample-show :timer (metronome 50))
 
-Then we can build an oscillated hue parameter based on that timer, for a nice, gradual color fade:
+Then we can build an oscillated hue parameter based on that timer, for a nice, gradual color fade. We will use a sawtooth wave since it smoothly goes from its minimum to its maximum value. Zero is the default minimum, which is perfect, since it is the lowest hue value. We will tell the oscillated parameter to range from that to a maximum of 360, the largest hue. Since hues form a circle, we will fade smoothly around the circle for each oscillation, with no jarring transition from one bar to the next:
 
     (show/set-variable sample-show :hue-param
       (params/build-oscillated-param sample-show
