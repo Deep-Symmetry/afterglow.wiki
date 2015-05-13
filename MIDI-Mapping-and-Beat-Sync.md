@@ -95,3 +95,11 @@ An easy way to see how well your show is syncing the beat is to use the metronom
 Then you can reset the metronome by hitting <kbd>Return</kbd> on the following command, right on the down beat of a track playing through your synchronized gear, and watch how Afterglow tracks tempo changes made by the DJ from then on:
 
     (metro-start (:metronome sample-show) 1)
+
+If that starts driving you crazy, you can switch back to a static cue,
+
+    (show/add-function! sample-show :color blue-cue)
+
+or even black things out:
+
+    (show/clear-functions! sample-show)
