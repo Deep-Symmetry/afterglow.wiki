@@ -31,6 +31,9 @@ In the all-too likely event you don’t have all your MIDI port names and contro
     ;     :device {:name "SLIDER/KNOB",
     ;              :description "nanoKONTROL2 SLIDER/KNOB"}}
 
+> Notice that even for control changes, the controller number is identified
+> as `:note` (32 in this example).
+
 If nothing is received for ten seconds, it will give up:
 
     ; -> nil
@@ -97,7 +100,17 @@ Then you can reset the metronome by hitting <kbd>Return</kbd> on the following c
 
     (metro-start (:metronome sample-show) 1)
 
-If that starts driving you crazy, you can switch back to a static cue,
+When running live light shows you will almost certainly want to map a button on a MIDI controller to perform this beat resynchronization (although it is not necessary when you are using Pro DJ Link to synchronize with your mixer—but even then you will likely want the next two functions mapped, for realigning on bars and phrases). Here is how I do it for one of the buttons on my Korg nanoKontrol 2:
+
+    (show/add-midi-control-metronome-reset-mapping sample-show "slider" 0 45)
+
+Then, whenever I press that button, the metronome is started at beat 1, bar 1, phrase 1.
+
+You can add mappings to reset metronomes which are stored in show variables by adding the variable name as an additional parameter at the end of this function call. And there is a corresponding `remove-midi-control-metronome-mapping` function to break the binding.
+
+As noted above, even when you have a rock solid beat sync with your mixer, you sometimes want to adjust when bars or phrases begin, especially when tricky mixing has been taking place. You can accomplish this by mapping other buttons with `add-midi-control-metronome-align-bar-mapping` and `add-midi-control-metronome-align-phrase-mapping`. These cause the MIDI control to call `metro-bar-start` and `metro-phrase-start` on the associated metronome, which reset the bar or phrase count to 1 on the nearest beat, without moving the beat. This means you do not need to be as precise in your timing with these functions, so you can stay beat-locked with your synch mechanism, much like the “beat jump” feature in modern DJ software.
+
+If the metronome flashes start driving you crazy, you can switch back to a static cue,
 
     (show/add-function! sample-show :color blue-cue)
 
