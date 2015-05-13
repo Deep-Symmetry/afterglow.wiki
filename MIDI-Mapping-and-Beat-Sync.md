@@ -27,7 +27,8 @@ In the all-too likely event you don’t have all your MIDI port names and contro
 …then twiddle the knob, slide the fader, or press the button you wish to map. Afterglow will report the first control-change or note message it receives:
 
     ; -> {:command :control-change, :channel 0, :note 32, :velocity 127,
-    ;     :device {:name "SLIDER/KNOB", :description "nanoKONTROL2 SLIDER/KNOB"}}
+    ;     :device {:name "SLIDER/KNOB",
+          :description "nanoKONTROL2 SLIDER/KNOB"}}
 
 If nothing is receive for ten seconds, it will give up:
 
