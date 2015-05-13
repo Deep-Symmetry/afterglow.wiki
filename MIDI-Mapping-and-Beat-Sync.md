@@ -83,3 +83,15 @@ As with MIDI, you can check on the sync status:
 > your network troubleshooting hat, and figure out why UDP broadcast
 > packets to port 50001 from the mixer are not making it to the
 > machine running Afterglow.
+
+## Checking your Sync
+
+An easy way to see how well your show is syncing the beat is to use the metronome-cue, which flashes a bright pink pulse on the down beat, and a less bright yellow pulse on all other beats of the show metronome. To set that up:
+
+    (require 'afterglow.effects.fun)
+    ((show/add-function! sample-show :color
+      (afterglow.effects.fun/metronome-cue (show/all-fixtures sample-show)))
+
+Then you can reset the metronome by hitting <kbd>Return</kbd> on the following command, right on the down beat of a track playing through your synchronized gear, and watch how Afterglow tracks tempo changes made by the DJ from then on:
+
+    (metro-start (:metronome sample-show) 1)
