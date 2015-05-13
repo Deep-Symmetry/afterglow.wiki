@@ -18,7 +18,22 @@ Then I can create a global color cue based on that variable:
       (params/build-color-param sample-show
                                 :s 100 :l 50 :h :knob-1)))
 
-> TODO: Implement MIDI spy tool to help with this.
+### Finding Mapping Details
+
+In the all-too likely event you don’t have all your MIDI port names and control channel and note numbers memorized, Afterglow can help. Just run…
+
+    (afterglow.midi/identify-mapping)
+
+…then twiddle the knob, slide the fader, or press the button you wish to map. Afterglow will report the first control-change or note message it receives:
+
+    ; -> {:command :control-change, :channel 0, :note 32, :velocity 127,
+    ;     :device {:name "SLIDER/KNOB", :description "nanoKONTROL2 SLIDER/KNOB"}}
+
+If nothing is receive for ten seconds, it will give up:
+
+    ; -> nil
+
+If this happens, remember that you need to have all of your MIDI devices hooked up before you start Afterglow, because of limitations in the Java MIDI implementation. Try quitting and restarting Afterglow. If that doesn’t help, you will need to troubleshoot your MIDI setup.
 
 ## Syncing to MIDI Clock
 
