@@ -28,7 +28,7 @@ In the all-too likely event you don’t have all your MIDI port names and contro
 
     ; -> {:command :control-change, :channel 0, :note 32, :velocity 127,
     ;     :device {:name "SLIDER/KNOB",
-          :description "nanoKONTROL2 SLIDER/KNOB"}}
+    ;              :description "nanoKONTROL2 SLIDER/KNOB"}}
 
 If nothing is receive for ten seconds, it will give up:
 
