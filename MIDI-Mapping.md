@@ -14,7 +14,8 @@ Then I can create a global color cue based on that variable:
 
     (show/add-function! sample-show :color
       (global-color-cue
-      (params/build-color-param sample-show :s 100 :l 50 :h :knob-1)))
+      (params/build-color-param sample-show
+                                :s 100 :l 50 :h :knob-1)))
 
 > TODO: Implement MIDI spy tool to help with this.
 
@@ -34,7 +35,7 @@ Once you have your MIDI clock pulses reaching the system on which Afterglow is r
 If there is ambiguity about which device’s MIDI clocks you want to process, Afterglow will complain. Resolve that by passing a substring which uniquely matches the name or description of the MIDI device that you want to sync to:
 
     (show/sync-to-external-clock sample-show
-                                 (afterglow.midi/sync-to-midi-clock "traktor"))
+      (afterglow.midi/sync-to-midi-clock "traktor"))
 
 From then on, as the BPM of that device changes, Afterglow will track it automatically. To check on the sync status, you can invoke:
 
@@ -50,16 +51,17 @@ To shut down the syncing, just call `sync-to-external-clock` with no sync source
 
 ## Syncing to Pro DJ Link
 
-If you are working with Pioneer club, such as the Nexus line of CDJs and mixers, you can use Pro DJ Link to sync much more precisely. You just need to be on the same LAN as the gear (most easily by connecting an Ethernet cable between your laptop running Afterglow and the mixer, or a hub or router connected to the mixer. You don’t need to be connected to the Internet, the protocol works fine over self-assigned IP addresses. You just need to specify which device you want to use as the source of beat information, and that will generally be the mixer, since it will track whichever device is currently the tempo master (or perform BPM analysis if a non-DJ-Link, or even non-digital, source is being played). Like with MIDI sync, you can give a unique substring of the device name in the sync call:
+If you are working with Pioneer club gear, such as the Nexus line of CDJs and mixers, you can use Pro DJ Link to sync much more precisely. You just need to be on the same LAN as the gear (most easily by connecting an Ethernet cable between your laptop running Afterglow and the mixer, or a hub or router connected to the mixer. You don’t need to be connected to the Internet, the protocol works fine over self-assigned IP addresses. You just need to specify which device you want to use as the source of beat information, and that will generally be the mixer, since it will track whichever device is currently the tempo master (or perform BPM analysis if a non-DJ-Link, or even non-digital, source is being played). Like with MIDI sync, you can give a unique substring of the device name in the sync call:
 
     (show/sync-to-external-clock sample-show
-                                 (afterglow.dj-link/sync-to-dj-link "DJM-2000"))
+      (afterglow.dj-link/sync-to-dj-link "DJM-2000"))
 
 As with MIDI, you can check on the sync status:
 
     (show/sync-status sample-show)
     ; -> {:type :dj-link, :status "Running, 5 beats received."}
-    ; -> {:type :dj-link, :status "Network problems? No DJ Link packets received."}
+    ; -> {:type :dj-link,
+          :status "Network problems? No DJ Link packets received."}
 
 > If you are not getting any packets, you will need to put on
 > your network troubleshooting hat, and figure out why UDP broadcast
