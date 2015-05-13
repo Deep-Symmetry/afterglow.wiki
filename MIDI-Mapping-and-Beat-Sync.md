@@ -2,7 +2,8 @@ Afterglow is designed to work with MIDI controllers and DJ equipment. You can bi
 
 > These examples assume you are in a Clojure REPL with Afterglow loaded,
 > in the namespace `afterglow.examples`. This is the default namespace you
-> get if you check out the project and run `lein repl`.
+> get if you check out the project and run `lein repl`. The sample show is
+> assumed to be running; if not, `(show/start! sample-show)`
 
 ## Mapping a Control to a Variable
 
