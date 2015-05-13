@@ -17,7 +17,7 @@ The fundamental task of Afterglow is to make light shows happen. It does this by
 > each controlling a different set of OLA universes, but most people
 > will not need this capability.
 
-When you just create a show and call `(show/start! my-new-show)`, Afterglow will send a bunch of zero values to the show’s universes. To make interesting things happen you add [[Effects Functions|effects-functions]] to the show. The default namespace you are put into when you launch the Afterglow project using `lein repl` has some [[example effects|effect-examples]] that can help get a feel for this concept. To get a full understanding of how to use (and create) effect functions, learn about the [[Effect Function Lifecycle|effect-function-lifecycle]].
+When you just create a show and call `(show/start! my-new-show)`, Afterglow will send a bunch of zero values to the show’s universes. To make interesting things happen you add [[Effect Functions|effect-functions]] to the show. The default namespace you are put into when you launch the Afterglow project using `lein repl` has some [[example effects|effect-examples]] that can help get a feel for this concept. To get a full understanding of how to use (and create) effect functions, learn about the [[Effect Function Lifecycle|effect-function-lifecycle]].
 
 To learn how to install Afterglow and the Open Lighting Architecture, see the project [README](https://github.com/brunchboy/afterglow).
 
