@@ -63,6 +63,13 @@ From then on, as the BPM of that device changes, Afterglow will track it automat
     (show/sync-status sample-show)
     ; -> {:type :midi, :status "Running, clock pulse buffer is full."}
 
+The calculated BPM of the synced show can be displayed like this:
+
+    (metro-bpm (:metronome sample-show))
+    ; -> 128.5046728971963
+
+It will bounce up and down near the actual BPM as clock pulses are received, but overall track the beat quite well. To get a rock-solid beat lock you need to have equipment that can provide Pro DJ Link syncing, as described below.
+ 
 To shut down the syncing, just call `sync-to-external-clock` with no sync source:
 
     (show/sync-to-external-clock sample-show)
