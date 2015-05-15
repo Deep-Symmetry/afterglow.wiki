@@ -18,7 +18,7 @@ Returns an oscillator which generates a [sawtooth wave](http://en.wikipedia.org/
 |-------------|---------|---------
 |`:down?`     | `false` | When `true` the wave starts at 1.0 and falls linearly to 0.0
 |`:beat-ratio`| `1`     | Runs the oscillator at the specified multiple or fraction of a beat
-|`:phase`     | 0.0     | Offsets the oscillator from the beat by the specified amount
+|`:phase`     | 0.0     | [Offsets](#phase-shifting) the oscillator from the beat by the specified amount
 
 ####Ratios
 
@@ -32,10 +32,57 @@ All of the oscillators can be modified by supplying a `:phase` keyword argument,
 (afterglow.effects.oscillators/sawtooth-bar)
 ```
 
-Returns an oscillator which generates a [sawtooth wave](http://en.wikipedia.org/wiki/Sawtooth_wave) relative to the phase of the current bar (measure). At the start of the bar, the value will be 0.0, and at the end of the bar, the value will have grown linearly to 1.0. You can change the nature of the wave by using optional keyword parameters:
+Returns an oscillator which generates a [sawtooth wave](http://en.wikipedia.org/wiki/Sawtooth_wave) relative to the phase of the current bar (measure, usually four beats). At the start of the bar, the value will be 0.0, and at the end of the bar, the value will have grown linearly to 1.0. You can change the nature of the wave by using optional keyword parameters:
 
 | Parameter   | Default | Purpose 
 |-------------|---------|---------
 |`:down?`     | `false` | When `true` the wave starts at 1.0 and falls linearly to 0.0
 |`:bar-ratio` | `1`     | Runs the oscillator at the specified [multiple or fraction](#ratios) of a bar
 |`:phase`     | 0.0     | [Offsets](#phase-shifting) the oscillator from the bar by the specified amount
+
+```clojure
+(afterglow.effects.oscillators/sawtooth-phrase)
+```
+
+Returns an oscillator which generates a [sawtooth wave](http://en.wikipedia.org/wiki/Sawtooth_wave) relative to the phase of the current phrase (usually eight bars). At the start of the phrase, the value will be 0.0, and at the end of the phrase, the value will have grown linearly to 1.0. You can change the nature of the wave by using optional keyword parameters:
+
+| Parameter     | Default | Purpose 
+|---------------|---------|---------
+|`:down?`       | `false` | When `true` the wave starts at 1.0 and falls linearly to 0.0
+|`:phrase-ratio`| `1`     | Runs the oscillator at the specified [multiple or fraction](#ratios) of a phrase
+|`:phase`       | 0.0     | [Offsets](#phase-shifting) the oscillator from the phrase by the specified amount
+
+##Triangle Oscillators 
+
+```clojure
+(afterglow.effects.oscillators/triangle-beat)
+```
+
+Returns an oscillator which generates a [triangle wave](http://en.wikipedia.org/wiki/Triangle_wave) relative to the phase of the current beat. At the start of the beat, the value will be 0.0, at the midpoint, the value will have grown linearly to 1.0, and at the end of the beat it will have returned to 0.0. You can change the nature of the wave by using optional keyword parameters:
+
+| Parameter   | Default | Purpose 
+|-------------|---------|---------
+|`:beat-ratio`| `1`     | Runs the oscillator at the specified [multiple or fraction](#ratios) of a beat
+|`:phase`     | 0.0     | [Offsets](#phase-shifting) the oscillator from the beat by the specified amount
+
+```clojure
+(afterglow.effects.oscillators/triangle-bar)
+```
+
+Returns an oscillator which generates a [triangle wave](http://en.wikipedia.org/wiki/Triangle_wave) relative to the phase of the current bar (measure, usually four beats). At the start of the bar, the value will be 0.0, at the midpoint, the value will have grown linearly to 1.0, and at the end of the bar, it will have returned to 0.0. You can change the nature of the wave by using optional keyword parameters:
+
+| Parameter   | Default | Purpose 
+|-------------|---------|---------
+|`:bar-ratio` | `1`     | Runs the oscillator at the specified [multiple or fraction](#ratios) of a bar
+|`:phase`     | 0.0     | [Offsets](#phase-shifting) the oscillator from the bar by the specified amount
+
+```clojure
+(afterglow.effects.oscillators/sawtooth-phrase)
+```
+
+Returns an oscillator which generates a [triangle wave](http://en.wikipedia.org/wiki/Triangle_wave) relative to the phase of the current phrase (usually eight bars). At the start of the phrase, the value will be 0.0, at the midpoint, the value will have grown linearly to 1.0, and at the end of the phrase, it will have returned to 0.0. You can change the nature of the wave by using optional keyword parameters:
+
+| Parameter     | Default | Purpose 
+|---------------|---------|---------
+|`:phrase-ratio`| `1`     | Runs the oscillator at the specified [multiple or fraction](#ratios) of a phrase
+|`:phase`       | 0.0     | [Offsets](#phase-shifting) the oscillator from the phrase by the specified amount
