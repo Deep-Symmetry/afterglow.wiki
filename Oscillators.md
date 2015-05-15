@@ -89,6 +89,8 @@ Returns an oscillator which generates a [triangle wave](http://en.wikipedia.org/
 
 ##Square Oscillators 
 
+Square waves are good for abrupt transitions, like strobes, or switching between different effects.
+
 ```clojure
 (afterglow.effects.oscillators/square-beat)
 ```
@@ -97,7 +99,7 @@ Returns an oscillator which generates a [square wave](http://en.wikipedia.org/wi
 
 | Parameter   | Default | Purpose 
 |-------------|---------|---------
-|`:width`     |`0.5`    | Determines the phase at which the value changes from 1.0 to 0.0, and therefore the width of the 1.0 pulse.
+|`:width`     |`0.5`    | Determines the phase at which the value changes from 1.0 to 0.0, and therefore the width of the 1.0 pulse
 |`:beat-ratio`| `1`     | Runs the oscillator at the specified [multiple or fraction](#ratios) of a beat
 |`:phase`     | 0.0     | [Offsets](#phase-shifting) the oscillator from the beat by the specified amount
 
@@ -109,7 +111,7 @@ Returns an oscillator which generates a [square wave](http://en.wikipedia.org/wi
 
 | Parameter   | Default | Purpose 
 |-------------|---------|---------
-|`:width`     |`0.5`    | Determines the phase at which the value changes from 1.0 to 0.0, and therefore the width of the 1.0 pulse.
+|`:width`     |`0.5`    | Determines the phase at which the value changes from 1.0 to 0.0, and therefore the width of the 1.0 pulse
 |`:bar-ratio` | `1`     | Runs the oscillator at the specified [multiple or fraction](#ratios) of a bar
 |`:phase`     | 0.0     | [Offsets](#phase-shifting) the oscillator from the bar by the specified amount
 
@@ -121,6 +123,41 @@ Returns an oscillator which generates a [square wave](http://en.wikipedia.org/wi
 
 | Parameter     | Default | Purpose 
 |---------------|---------|---------
-|`:width`       |`0.5`    | Determines the phase at which the value changes from 1.0 to 0.0, and therefore the width of the 1.0 pulse.
+|`:width`       |`0.5`    | Determines the phase at which the value changes from 1.0 to 0.0, and therefore the width of the 1.0 pulse
+|`:phrase-ratio`| `1`     | Runs the oscillator at the specified [multiple or fraction](#ratios) of a phrase
+|`:phase`       | 0.0     | [Offsets](#phase-shifting) the oscillator from the phrase by the specified amount
+
+##Sine Oscillators 
+
+```clojure
+(afterglow.effects.oscillators/sine-beat)
+```
+
+Returns an oscillator which generates a [sine wave](http://en.wikipedia.org/wiki/Sine_wave) relative to the phase of the current beat. At the start of the beat, the value will be 0.0 and beginning to rise slowly, picking up speed as it goes, and slowing down again as it approaches the midpoint. At the midpoint, the value will reach 1.0 and begin falling slowly, again picking up speed, and at the end of the beat it will have returned to 0.0. You can change the nature of the wave by using optional keyword parameters:
+
+| Parameter   | Default | Purpose 
+|-------------|---------|---------
+|`:beat-ratio`| `1`     | Runs the oscillator at the specified [multiple or fraction](#ratios) of a beat
+|`:phase`     | 0.0     | [Offsets](#phase-shifting) the oscillator from the beat by the specified amount
+
+```clojure
+(afterglow.effects.oscillators/sine-bar)
+```
+
+Returns an oscillator which generates a [sine wave](http://en.wikipedia.org/wiki/Sine_wave) relative to the phase of the current bar (measure, usually four beats). At the start of the bar, the value will be 0.0 and beginning to rise slowly, picking up speed as it goes, and slowing down again as it approaches the midpoint. At the midpoint, the value will reach 1.0 and begin falling slowly, again picking up speed, and at the end of the bar it will have returned to 0.0. You can change the nature of the wave by using optional keyword parameters:
+
+| Parameter   | Default | Purpose 
+|-------------|---------|---------
+|`:bar-ratio` | `1`     | Runs the oscillator at the specified [multiple or fraction](#ratios) of a bar
+|`:phase`     | 0.0     | [Offsets](#phase-shifting) the oscillator from the bar by the specified amount
+
+```clojure
+(afterglow.effects.oscillators/sine-phrase)
+```
+
+Returns an oscillator which generates a [sine wave](http://en.wikipedia.org/wiki/Sine_wave) relative to the phase of the current phrase (usually eight bars). At the start of the phrase, the value will be 0.0 and beginning to rise slowly, picking up speed as it goes, and slowing down again as it approaches the midpoint. At the midpoint, the value will reach 1.0 and begin falling slowly, again picking up speed, and at the end of the phrase it will have returned to 0.0. You can change the nature of the wave by using optional keyword parameters:
+
+| Parameter     | Default | Purpose 
+|---------------|---------|---------
 |`:phrase-ratio`| `1`     | Runs the oscillator at the specified [multiple or fraction](#ratios) of a phrase
 |`:phase`       | 0.0     | [Offsets](#phase-shifting) the oscillator from the phrase by the specified amount
