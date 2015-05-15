@@ -56,7 +56,8 @@ These are not yet implemented.
 The Metronome cue is a great way to check the synchronization of the show metronome with your DJ software or mixer, and is a nice example of how to write a cue that is driven by a metronome.
 
 ```clojure
-(afterglow.effects.color/metronome-cue fixtures :down-beat-color color1 :other-beat-color color2)
+(afterglow.effects.color/metronome-cue fixtures
+  :down-beat-color color1 :other-beat-color color2)
 ```
 
 Creates an effect function which flashes the heads of the supplied fixtures one color on the down beat and another color on the other beats of the show metronome. The two color keyword parameters are optional; if they are omitted, the down beat color is a lightened red, and the other beat color is a darkened yellow.
