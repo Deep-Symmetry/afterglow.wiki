@@ -76,6 +76,6 @@ The metronome can be restarted at a particular beat by calling `metro-start` wit
 
 If the beats are landing in the right place but the notion of the down beat (bar start) or phrase start is wrong, you can reset those by calling `metro-bar-start` or `metro-phrase-start` with the desired bar or phrase number (usually 1). These adjust the metronome so the larger intervals are resynchronized without changing the individual beats themselves.
 
-The metronome’s tempo (beats per minute) can be determined or changed by calling `metro-bpm`. Without an argument it returns the current BPM, with an argument it sets a new BPM. The same can be done with the beats per bar (`metro-bpb`) and beats per phrase (`metro-bpp`).
+The metronome’s tempo (beats per minute) can be determined or changed by calling `metro-bpm`. Without an argument it returns the current BPM, and an argument is used as the new BPM value. The same can be done with the beats per bar (`metro-bpb`) and beats per phrase (`metro-bpp`).
 
 There are a number of other functions which can be called on metronomes and snapshots. The `IMetronome` and `ISnapshot` protocols in `afterglow.rhythm` specify and describe them.
