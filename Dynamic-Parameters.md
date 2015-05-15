@@ -1,0 +1,99 @@
+Dynamic parameters provide a way to turn a simple cue into something which changes over time and space, or reacts to operator input. Most cues which take simple values can also take dynamic parameters which evaluate to those values.
+
+## Frame Dynamic Parameters
+
+When creating a dynamic parameter, you can control *how* dynamic it is. The most dynamic, _frame dynamic_, are evaluated anew for every single frame of control values that are sent out to the lights. If, on the other hand, you want the value to be calculated when the effect is started, and then stay constant, you can create the parameter with a `false` value for `frame-dynamic?`
+
+## Variable Parameters
+
+Parameters can get their values from a _show variable_. Any number of values can be stored in the show, by assigning them a keyword with the function:
+
+```clojure
+(afterglow.show/set-variable show :key value)
+```
+
+> In addition to manually setting values in show variables, you can use
+> [[MIDI mappings|midi-mapping-and-beat-sync|#mapping-a-control-to-a-variable]]
+> to have them set by turning a knob or sliding a fader on a MIDI control surface.
+
+You can then refer to that stored value whenever you are creating a dynamic parameter by simply using the keyword (in this example, `:key`), and the current value stored in the show variable will be used. This is a convenience mechanism, you can also explicitly build a reference to a show variable like this:
+
+```clojure
+(afterglow.effects.params/build-variable param show :key)
+```
+
+The reason you might want to use the explicit creation function is that you can control details about the binding by passing in optional keyword parameters:
+
+| Parameter   | Default | Purpose 
+|-------------|---------|---------
+| `:type`     | `Number`| The type of value that is expected in the variable
+| `:default`  | `0`     | The value to assign the parameter if the variable is missing or has the wrong type
+| `:assign-fn`| none    | If supplied, is called with the value of the show variable, and its return value is used as the value of the parameter
+| `:frame-dynamic`|`true`| Whether the variable value should be looked at at every frame, or just once
+
+As an example of using these parameters, consider:
+
+```clojure
+(afterglow.effects.params/build-variable param show :key
+  :type Number :default 0 :adjust-fn #(* % 2))
+```
+
+This would cause the dynamic parameter to have a numeric value which is twice the value found in the show variable.
+
+When you use the keyword shorthand to bind to a show variable in building another dynamic parameter, the type and default are assumed from the context in which you are using the variable.
+
+## Oscillated Parameters
+
+Oscillated parameters vary over time, at a speed controlled by a [[Metronome|metronomes]] (usually the main show metronome, synced to DJ equipment) and so can make the lights appear to be reacting intelligently to the music being played. The timing information produced by the metronome is fed into an [[Oscillator|oscillators]], which determines the shape of the wave that controls its value, and the frequency at which it oscillates, related to beats, bars, or phrases of the underlying metronome. The resulting value can then be scaled to meet the needs of whatever is being generated (a dimmer level, color component, or light rotation). Oscillated parameters are created by calling:
+
+```clojure
+(afterglow.effects.params/build-oscillated-param show oscillator)
+```
+
+The `oscillator` parameter is an [[oscillator|oscillators]] created by one of the functions in `afterglow.effects.oscillators` which, as described above, determines how to react to the time information provided by the metronome. Additionally, you can supply one of the following optional keyword parameters:
+
+| Parameter   | Default   | Purpose 
+|-------------|-----------|---------
+| `:min`      | `0`       | The smallest value that the oscillated parameter will be assigned
+| `:max`      | `255`     | The largest value that the oscillated parameter will be assigned
+| `:metronome`| none      | If supplied, is used instead of the main show metronome
+| `:frame-dynamic`|`true` | Whether the parameter should be calculated at every frame, or just once
+
+The keyword parameters `:min`, `:max`, and `:metronome` can themselves be bound to show variables by passing in the keyword with which the show variable was created. The frame-dynamic setting of such variable bindings will be controlled by the frame-dynamic setting of the oscillated parameter being created.
+
+## Color Parameters
+
+Color parameters are an extremely way of dynamically assigning color. The basic way to create one is to call:
+
+```clojure
+(afterglow.effects.params/build-color-param show)
+```
+
+By itself this call would simply return a non-dynamic back color. However, you will use one or more of the following optional keyword parameters to get the dynamic color you want:
+
+| Parameter | Default | Purpose 
+|-----------|---------|---------
+| `:color`  | black   | The base, starting color of this dynamic color
+| `:r`      | `0`     | Red brightness, from 0 to 255
+| `:g`      | `0`     | Green brightness, from 0 to 255
+| `:b`      | `0`     | Blue brightness, from 0 to 255
+| `:h`      | `0.0`   | Hue value, from 0.0 to 360.0
+| `:s`      | `0.0`   | Saturaion value, from 0.0 to 100.0
+| `:l`      | `0.0`   | Lightness value, from 0.0 to 100.0
+| `:adjust-hue`| `0.0` | Hue shift value, from -360.0 to 360.0
+| `:adjust-saturation`| `0.0` | Saturation shift value, from -100.0 to 100.0
+| `:adjust-lightness`| `0.0` | Lightness shift value, from -100.0 to 100.0
+| `:frame-dynamic`|`true` | Whether the parameter should be calculated at every frame, or just once
+
+All of these parameters, except for `frame-dynamic`, can themselves be dynamic parameters, such as show [variables](#variable-parameters) (with the convenience shorthand of just passing in the keyword by which the show variable was stored) or [oscillated parameters](#oscillated-parameters). 
+
+Refer to [[Working with Color|working-with-color]] for a refresher on the meaning of the basic color components. It would not make sense to pass all of these parameters, because some will override others, but here is how they are evaluated:
+
+1. The base color is established by the `:color` parameter.
+2. If any of `:r`, `:g`, or `:b` have been supplied, the color is replaced by creating an RGB color with the values (or defaults) supplied.
+3. If any of `:h`, `:s`, or `:l` have been supplied, the color is replaced by creating an HSL color with the values (or defaults) supplied.
+4. If `:adjust-hue` was supplied, the hue of the color obtained so far is shifted by adding that amount to it (and wrapping around the color circle if needed).
+5. If `adjust-saturation` was supplied, the saturation of the color is adjusted by adding that amount to it, maxing out at 100.0, and bottoming out at 0.0. Lower saturations yield less colorful (more gray) colors.
+6. If `adjust-lightness` was supplied, the lightness of the color is adjusted by adding that amount to it, maxing out at 100.0, and bottoming out at 0.0. A lightness of 50.0 allows for a fully saturated color, lightnesses above that start getting whitened, and a lightness of 100.0 is pure white; lightnesses below 50.0 start getting darkened, and a lightness of 0.0 is pure black.
+
+Finally, the result of all this is the color that is returned by the dynamic parameter. Afterglow tries to be as efficient about this as possible, and do as much calculation as it can when the parameter is created. If there are no frame dynamic parameters, it will return a fixed color. But you can easily use frame-dynamic oscillated parameters and get lovely shifting rainbow cues, as shown in the [[effect examples|effect-examples#oscillator-effects]].
