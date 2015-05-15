@@ -27,3 +27,15 @@ All of the oscillators can be modified by supplying a ratio keyword argument (fo
 ####Phase Shifting
 
 All of the oscillators can be modified by supplying a `:phase` keyword argument, which offsets them from the actual phase of the interval that they are tracking. For example, if you supply a `:phase` value of `0.5`, the oscillator will be pushed exactly halfway out-of-phase with the metronome interval, so that it will act as if a beat is starting halfway through the actual beat. A positive value shifts the oscillator ahead of the underlying interval, and a negative value delays it. Only values between -1.0 and 1.0 make sense, since shifting multiple intervals has no functional difference from staying within the current interval. In other words, passing in exactly 1.0 (or 2.0, etc.) is the same as passing in 0.0, and will have no effect on the oscillator.
+
+```clojure
+(afterglow.effects.oscillators/sawtooth-bar)
+```
+
+Returns an oscillator which generates a [sawtooth wave](http://en.wikipedia.org/wiki/Sawtooth_wave) relative to the phase of the current bar (measure). At the start of the bar, the value will be 0.0, and at the end of the bar, the value will have grown linearly to 1.0. You can change the nature of the wave by using optional keyword parameters:
+
+| Parameter   | Default | Purpose 
+|-------------|---------|---------
+|`:down?`     | `false` | When `true` the wave starts at 1.0 and falls linearly to 0.0
+|`:bar-ratio` | `1`     | Runs the oscillator at the specified [multiple or fraction](#ratios) of a bar
+|`:phase`     | 0.0     | [Offsets](#phase-shifting) the oscillator from the bar by the specified amount
