@@ -6,7 +6,7 @@ So, in a sense, by itself a metronome can give you a [sawtooth](#sawtooth-oscill
 
 So that all of the lighting effects created for a given frame of control output are synchronized and share the same notion of the current state of the metronome, Afterglow takes a _snapshot_ of the metronome at the start of the frame, and the oscillators work from that.
 
-##Sawtooth Oscillators 
+##Sawtooth Oscillators
 
 ```clojure
 (afterglow.effects.oscillators/sawtooth-beat)
@@ -52,7 +52,7 @@ Returns an oscillator which generates a [sawtooth wave](http://en.wikipedia.org/
 |`:phrase-ratio`| `1`     | Runs the oscillator at the specified [multiple or fraction](#ratios) of a phrase
 |`:phase`       | 0.0     | [Offsets](#phase-shifting) the oscillator from the phrase by the specified amount
 
-##Triangle Oscillators 
+##Triangle Oscillators
 
 ```clojure
 (afterglow.effects.oscillators/triangle-beat)
@@ -87,7 +87,7 @@ Returns an oscillator which generates a [triangle wave](http://en.wikipedia.org/
 |`:phrase-ratio`| `1`     | Runs the oscillator at the specified [multiple or fraction](#ratios) of a phrase
 |`:phase`       | 0.0     | [Offsets](#phase-shifting) the oscillator from the phrase by the specified amount
 
-##Square Oscillators 
+##Square Oscillators
 
 Square waves are good for abrupt transitions, like strobes, or switching between different effects.
 
@@ -127,7 +127,9 @@ Returns an oscillator which generates a [square wave](http://en.wikipedia.org/wi
 |`:phrase-ratio`| `1`     | Runs the oscillator at the specified [multiple or fraction](#ratios) of a phrase
 |`:phase`       | 0.0     | [Offsets](#phase-shifting) the oscillator from the phrase by the specified amount
 
-##Sine Oscillators 
+##Sine Oscillators
+
+Just like in musical synthesis, sine waves are the smoothest-feeling waves of all, and are good for creating gentle, subtle effects which ease in and out.
 
 ```clojure
 (afterglow.effects.oscillators/sine-beat)
