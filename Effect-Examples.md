@@ -49,3 +49,5 @@ Suddenly it is crazy fast!
 ```
 
 Back to a sedate fade.
+
+The [[Effect Functions|effect-functions]] section gives more details about how these functions work.
