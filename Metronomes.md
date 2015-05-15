@@ -65,3 +65,17 @@ Since the notion of a “down beat” (the first beat in a bar) is important in 
 
 > The second beat is not the down beat.
 
+The metronome can be restarted at a particular beat by calling `metro-start` with a beat number. (Calling it with no argument returns the time at which the metronome was started.) This can be useful to resynchronize the metronome to the music if it has drifted, either because there is no BPM synchronization in place, or if MIDI clock sync is being used, and it’s been a long time, since that can drift, unlike Pro DJ Link sync:
+
+```clojure
+(afterglow.rhythm/metro-start (:metronome sample-show) 1)
+; -> 1431727642086
+```
+
+> The new metronome start timestamp is returned.
+
+If the beats are landing in the right place but the notion of the down beat (bar start) or phrase start is wrong, you can reset those by calling `metro-bar-start` or `metro-phrase-start` with the desired bar or phrase number (usually 1). These adjust the metronome so the larger intervals are resynchronized without changing the individual beats themselves.
+
+The metronome’s tempo (beats per minute) can be determined or changed by calling `metro-bpm`. Without an argument it returns the current BPM, with an argument it sets a new BPM. The same can be done with the beats per bar (`metro-bpb`) and beats per phrase (`metro-bpp`).
+
+There are a number of other functions which can be called on metronomes and snapshots. The `IMetronome` and `ISnapshot` protocols in `afterglow.rhythm` specify and describe them.
