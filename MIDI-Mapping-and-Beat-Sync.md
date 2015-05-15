@@ -9,34 +9,41 @@ Afterglow is designed to work with MIDI controllers and DJ equipment. You can bi
 
 Here is an example of how I can have a knob on one of my MIDI controllers set the hue of all the lights. It shows up with a MIDI port name of `SLIDER/KNOB`, and its first rotary controller is control 16 on channel 0. I can map that to set a show variable `knob-1` to the values 0-360 (the legal hue values):
 
-    (show/add-midi-control-to-var-mapping sample-show
-         "Slider" 0 16 :knob-1 :max 360)
+```clojure
+(show/add-midi-control-to-var-mapping sample-show "Slider" 0 16 :knob-1 :max 360)
+```
 
 Then I can create a global color cue based on that variable:
 
-    (show/add-function! sample-show :color
-      (global-color-cue
-      (params/build-color-param sample-show
-                                :s 100 :l 50 :h :knob-1)))
+```clojure
+(show/add-function! sample-show :color (global-color-cue
+  (params/build-color-param sample-show :s 100 :l 50 :h :knob-1)))
+```
 
 ### Finding Mapping Details
 
 In the all-too likely event you don’t have all your MIDI port names and control channel and note numbers memorized, Afterglow can help. Just run…
 
-    (afterglow.midi/identify-mapping)
+```clojure
+(afterglow.midi/identify-mapping)
+```
 
 …then twiddle the knob, slide the fader, or press the button you wish to map. Afterglow will report the first control-change or note message it receives:
 
-    ; -> {:command :control-change, :channel 0, :note 32, :velocity 127,
-    ;     :device {:name "SLIDER/KNOB",
-    ;              :description "nanoKONTROL2 SLIDER/KNOB"}}
+```clojure
+; -> {:command :control-change, :channel 0, :note 32, :velocity 127,
+;     :device {:name "SLIDER/KNOB",
+;              :description "nanoKONTROL2 SLIDER/KNOB"}}
+```
 
 > Notice that even for control changes, the controller number is identified
 > as `:note` (32 in this example).
 
 If nothing is received for ten seconds, it will give up:
 
-    ; -> nil
+```clojure
+; -> nil
+```
 
 If this happens, remember that you need to have all of your MIDI devices hooked up before you start Afterglow, because of limitations in the Java MIDI implementation. Try quitting and restarting Afterglow. If that doesn’t help, you will need to troubleshoot your MIDI setup.
 
@@ -50,45 +57,58 @@ If you are using a mixer or DJ software like Traktor which supports only MIDI cl
 
 Once you have your MIDI clock pulses reaching the system on which Afterglow is running, start Afterglow. Because of limitations inherent in the Java MIDI API, only MIDI devices which were connected when the program started are available to it. Then, assuming you have only one device sending MIDI clock, you can just execute:
 
-    (show/sync-to-external-clock sample-show
-                                 (afterglow.midi/sync-to-midi-clock))
+```clojure
+(show/sync-to-external-clock sample-show (afterglow.midi/sync-to-midi-clock))
+```
 
 If there is ambiguity about which device’s MIDI clocks you want to process, Afterglow will complain. Resolve that by passing a substring which uniquely matches the name or description of the MIDI device that you want to sync to:
 
-    (show/sync-to-external-clock sample-show
-      (afterglow.midi/sync-to-midi-clock "traktor"))
+```clojure
+(show/sync-to-external-clock sample-show
+                             (afterglow.midi/sync-to-midi-clock "traktor"))
+```
 
 From then on, as the BPM of that device changes, Afterglow will track it automatically. To check on the sync status, you can invoke:
 
-    (show/sync-status sample-show)
-    ; -> {:type :midi, :status "Running, clock pulse buffer is full."}
+```clojure
+(show/sync-status sample-show)
+; -> {:type :midi, :status "Running, clock pulse buffer is full."}
+```
 
 The calculated BPM of the synced show can be displayed like this:
 
-    (metro-bpm (:metronome sample-show))
-    ; -> 128.5046728971963
+```clojure
+(metro-bpm (:metronome sample-show))
+; -> 128.5046728971963
+```
 
 It will bounce up and down near the actual BPM as clock pulses are received, but overall track the beat quite well. To get a rock-solid beat lock you need to have equipment that can provide Pro DJ Link syncing, as described below.
  
 To shut down the syncing, just call `sync-to-external-clock` with no sync source:
 
-    (show/sync-to-external-clock sample-show)
-    (show/sync-status sample-show)
-    ; -> {:type :manual}
+```clojure
+(show/sync-to-external-clock sample-show)
+(show/sync-status sample-show)
+; -> {:type :manual}
+```
 
 ## Syncing to Pro DJ Link
 
 If you are working with Pioneer club gear, such as the Nexus line of CDJs and mixers, you can use Pro DJ Link to sync much more precisely. You just need to be on the same LAN as the gear (most easily by connecting an Ethernet cable between your laptop running Afterglow and the mixer, or a hub or router connected to the mixer. You don’t need to be connected to the Internet, the protocol works fine over self-assigned IP addresses. You just need to specify which device you want to use as the source of beat information, and that will generally be the mixer, since it will track whichever device is currently the tempo master (or perform BPM analysis if a non-DJ-Link, or even non-digital, source is being played). Like with MIDI sync, you can give a unique substring of the device name in the sync call:
 
-    (show/sync-to-external-clock sample-show
-      (afterglow.dj-link/sync-to-dj-link "DJM-2000"))
+```clojure
+(show/sync-to-external-clock sample-show
+                             (afterglow.dj-link/sync-to-dj-link "DJM-2000"))
+```
 
 As with MIDI, you can check on the sync status:
 
-    (show/sync-status sample-show)
-    ; -> {:type :dj-link, :status "Running, 5 beats received."}
-    ; -> {:type :dj-link,
-          :status "Network problems? No DJ Link packets received."}
+```clojure
+(show/sync-status sample-show)
+; -> {:type :dj-link, :status "Running, 5 beats received."}
+; -> {:type :dj-link,
+;     :status "Network problems? No DJ Link packets received."}
+```
 
 > If you are not getting any packets, you will need to put on
 > your network troubleshooting hat, and figure out why UDP broadcast
@@ -99,17 +119,23 @@ As with MIDI, you can check on the sync status:
 
 An easy way to see how well your show is syncing the beat is to use the metronome-cue, which flashes a bright pink pulse on the down beat, and a less bright yellow pulse on all other beats of the show metronome. To set that up:
 
-    (require 'afterglow.effects.fun)
-    (show/add-function! sample-show :color
-      (afterglow.effects.fun/metronome-cue (show/all-fixtures sample-show)))
+```clojure
+(require 'afterglow.effects.fun)
+(show/add-function! sample-show :color
+  (afterglow.effects.fun/metronome-cue (show/all-fixtures sample-show)))
+```
 
 Then you can reset the metronome by hitting <kbd>Return</kbd> on the following command, right on the down beat of a track playing through your synchronized gear, and watch how Afterglow tracks tempo changes made by the DJ from then on:
 
-    (metro-start (:metronome sample-show) 1)
+```clojure
+(metro-start (:metronome sample-show) 1)
+```
 
 When running live light shows you will almost certainly want to map a button on a MIDI controller to perform this beat resynchronization (although it is not necessary when you are using Pro DJ Link to synchronize with your mixer—but even then you will likely want the next two functions mapped, for realigning on bars and phrases). Here is how I do it for one of the buttons on my Korg nanoKontrol 2:
 
-    (show/add-midi-control-metronome-reset-mapping sample-show "slider" 0 45)
+```clojure
+(show/add-midi-control-metronome-reset-mapping sample-show "slider" 0 45)
+```
 
 Then, whenever I press that button, the metronome is started at beat 1, bar 1, phrase 1.
 
@@ -119,8 +145,12 @@ As noted above, even when you have a rock solid beat sync with your mixer, you s
 
 If the metronome flashes start driving you crazy, you can switch back to a static cue,
 
-    (show/add-function! sample-show :color blue-cue)
+```clojure
+(show/add-function! sample-show :color blue-cue)
+```
 
 or even black things out:
 
-    (show/clear-functions! sample-show)
+```clojure
+(show/clear-functions! sample-show)
+```
