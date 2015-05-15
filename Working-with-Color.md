@@ -2,14 +2,16 @@ Cues that assign color to lights are designed to leverage the [jolby/colors](htt
 how to mix and fade them, [HSL](http://en.wikipedia.org/wiki/HSL_and_HSV) (Hue, Saturation, and
 Lightness). So, if you wanted a cue that shifts back and forth around yellow, and don't remember the hue value of yellow, you could do something like this:
 
-    (use 'com.evocomputing.colors)
-    (def yellow (create-color "yellow"))
-    (def hue-param (params/build-oscillated-param sample-show
-      (oscillators/sine-beat) :min (hue (adjust-hue yellow -5))
-                              :max (hue (adjust-hue yellow 5))))
-    (show/add-function! sample-show :color
-      (global-color-cue
-        (params/build-color-param sample-show :s 100 :l 50 :h hue-param)))
+```clojure
+(use 'com.evocomputing.colors)
+(def yellow (create-color "yellow"))
+(def hue-param (params/build-oscillated-param sample-show
+  (oscillators/sine-beat) :min (hue (adjust-hue yellow -5))
+                          :max (hue (adjust-hue yellow 5))))
+(show/add-function! sample-show :color
+  (global-color-cue
+    (params/build-color-param sample-show :s 100 :l 50 :h hue-param)))
+```
 
 You can add lighten it up by changing to something like `:l 70` in the `build-color-param` call, darken it a bunch with `:l 20` or desaturate it a touch with `:s 80`... For more options and ideas, delve into the
 colors library API documentation, and the various oscillators that Afterglow makes available to you.
