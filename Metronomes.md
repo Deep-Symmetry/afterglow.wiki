@@ -79,3 +79,25 @@ If the beats are landing in the right place but the notion of the down beat (bar
 The metronome’s tempo (beats per minute) can be determined or changed by calling `metro-bpm`. Without an argument it returns the current BPM, and an argument is used as the new BPM value. The same can be done with the beats per bar (`metro-bpb`) and beats per phrase (`metro-bpp`).
 
 There are a number of other functions which can be called on metronomes and snapshots. The `IMetronome` and `ISnapshot` protocols in `afterglow.rhythm` specify and describe them.
+
+#### Watching Metronomes
+
+To help get a feeling for exactly what your metronome is doing, there is an effect function that flashes one bright color on the down beat, and another less-bright color on the rest of the beats. Running this while you change the metronome BPM, sync, beats per bar, and such can help drive a more visceral understanding. To run it for the main show metronome, you can do this:
+
+```clojure
+(require 'afterglow.effects.fun)
+(show/add-function! sample-show :color
+  (afterglow.effects.fun/metronome-cue sample-show
+    (show/all-fixtures sample-show)))
+```
+
+If you want to watch a different metronome, the invocation looks like this:
+
+```clojure
+(show/set-variable sample-show :my-metro (afterglow.rhythm/metronome 50))
+(require 'afterglow.effects.fun)
+(show/add-function! sample-show :color
+  (afterglow.effects.fun/metronome-cue sample-show
+    (show/all-fixtures sample-show) :metronome :my-metro))
+(metro-bpm (:my-metro @(:variables sample-show)) 200)
+```
