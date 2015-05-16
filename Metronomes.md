@@ -99,5 +99,9 @@ If you want to watch a different metronome, the invocation looks like this:
 (show/add-function! sample-show :color
   (afterglow.effects.fun/metronome-cue sample-show
     (show/all-fixtures sample-show) :metronome :my-metro))
-(metro-bpm (:my-metro @(:variables sample-show)) 200)
 ```
+> The lights are pulsing sedately...
+```clojure
+(metro-bpm (:my-metro @(:variables sample-show)) 400)
+```
+> ...and now they are almost seizure-worthy!
