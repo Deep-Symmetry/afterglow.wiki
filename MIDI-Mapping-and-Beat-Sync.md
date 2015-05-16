@@ -122,7 +122,8 @@ An easy way to see how well your show is syncing the beat is to use the metronom
 ```clojure
 (require 'afterglow.effects.fun)
 (show/add-function! sample-show :color
-  (afterglow.effects.fun/metronome-cue (show/all-fixtures sample-show)))
+  (afterglow.effects.fun/metronome-cue sample-show
+    (show/all-fixtures sample-show)))
 ```
 
 Then you can reset the metronome by hitting <kbd>Return</kbd> on the following command, right on the down beat of a track playing through your synchronized gear, and watch how Afterglow tracks tempo changes made by the DJ from then on:
