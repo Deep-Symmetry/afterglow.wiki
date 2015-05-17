@@ -10,7 +10,8 @@ Afterglow is designed to work with MIDI controllers and DJ equipment. You can bi
 Here is an example of how I can have a knob on one of my MIDI controllers set the hue of all the lights. It shows up with a MIDI port name of `SLIDER/KNOB`, and its first rotary controller is control 16 on channel 0. I can map that to set a show variable `knob-1` to the values 0-360 (the legal hue values):
 
 ```clojure
-(show/add-midi-control-to-var-mapping sample-show "Slider" 0 16 :knob-1 :max 360)
+(show/add-midi-control-to-var-mapping sample-show
+  "Slider" 0 16 :knob-1 :max 360)
 ```
 
 Then I can create a global color cue based on that variable:
