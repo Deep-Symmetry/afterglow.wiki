@@ -9,7 +9,7 @@ When creating a dynamic parameter, you can control *how* dynamic it is. The most
 Parameters can get their values from a _show variable_. Any number of values can be stored in the show, by assigning them a keyword with the function:
 
 ```clojure
-(afterglow.show/set-variable :key value)
+(afterglow.show/set-variable! :key value)
 ```
 
 > In addition to manually setting values in show variables, you can use
