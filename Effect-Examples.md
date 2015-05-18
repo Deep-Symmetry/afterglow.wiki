@@ -11,21 +11,20 @@ Here is one way to create a basic oscillated hue effect which cycles through all
 ```clojure
 (def hue-param (params/build-oscillated-param
   sample-show (oscillators/sawtooth-bar) :max 360))
-(show/add-function! sample-show :color
-  (global-color-cue
+(show/add-function! :color (global-color-cue
    (params/build-color-param sample-show :s 100 :l 50 :h hue-param)))
 ```
 
 You can set up separate metronomes as show variables, so that effect timing can be separate from the main show, which is intended to track the beat of the music. Here we will create a metronome running at 5 beats per minute in a show variable we will call `timer`.
 
 ```clojure
-    (show/set-variable sample-show :timer (metronome 50))
+    (show/set-variable! :timer (metronome 50))
 ```
 
 Then we can build an oscillated hue parameter based on that timer, for a nice, gradual color fade. We will use a sawtooth wave since it smoothly goes from its minimum to its maximum value. Zero is the default minimum, which is perfect, since it is the lowest hue value. We will tell the oscillated parameter to range from that to a maximum of 360, the largest hue. Since hues form a circle, we will fade smoothly around the circle for each oscillation, with no jarring transition from one bar to the next:
 
 ```clojure
-(show/set-variable sample-show :hue-param
+(show/set-variable! :hue-param
   (params/build-oscillated-param sample-show
    (oscillators/sawtooth-bar) :metronome :timer :max 360))
 ```
@@ -33,19 +32,19 @@ Then we can build an oscillated hue parameter based on that timer, for a nice, g
 Notice the use of the keyword `:timer` to tell `build-oscillated-param` to use the show variable with that name for its `:metronome` keyword parameter. We can do the same thing when building our color effect to use this oscillated hue parameter variable:
 
 ```clojure
-(show/add-function! sample-show :color
-  (global-color-cue (params/build-color-param sample-show :s 100 :l 50 :h :hue-param)))
+(show/add-function! :color (global-color-cue
+  (params/build-color-param sample-show :s 100 :l 50 :h :hue-param)))
 ```
 
 You can change the speed of the fade by changing the BPM of the metronome stored in the show variable:
 
 ```clojure
-(metro-bpm (:timer @(:variables sample-show)) 500)
+(metro-bpm (show/get-variable :timer) 500)
 ```
 Suddenly it is crazy fast!
 
 ```clojure
-(metro-bpm (:timer @(:variables sample-show)) 5)
+(metro-bpm (show/get-variable :timer) 5)
 ```
 
 Back to a sedate fade.
