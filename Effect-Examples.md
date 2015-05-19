@@ -9,10 +9,9 @@ Oscillators in Afterglow are a flexible way of turning the timing information tr
 Here is one way to create a basic oscillated hue effect which cycles through all colors over one bar of the show metronome:
 
 ```clojure
-(def hue-param (params/build-oscillated-param
-  sample-show (oscillators/sawtooth-bar) :max 360))
+(def hue-param (params/build-oscillated-param (oscillators/sawtooth-bar) :max 360))
 (show/add-function! :color (global-color-cue
-   (params/build-color-param sample-show :s 100 :l 50 :h hue-param)))
+   (params/build-color-param :s 100 :l 50 :h hue-param)))
 ```
 
 You can set up separate metronomes as show variables, so that effect timing can be separate from the main show, which is intended to track the beat of the music. Here we will create a metronome running at 5 beats per minute in a show variable we will call `timer`.
@@ -25,15 +24,15 @@ Then we can build an oscillated hue parameter based on that timer, for a nice, g
 
 ```clojure
 (show/set-variable! :hue-param
-  (params/build-oscillated-param sample-show
-   (oscillators/sawtooth-bar) :metronome :timer :max 360))
+  (params/build-oscillated-param (oscillators/sawtooth-bar)
+    :metronome :timer :max 360))
 ```
 
 Notice the use of the keyword `:timer` to tell `build-oscillated-param` to use the show variable with that name for its `:metronome` keyword parameter. We can do the same thing when building our color effect to use this oscillated hue parameter variable:
 
 ```clojure
 (show/add-function! :color (global-color-cue
-  (params/build-color-param sample-show :s 100 :l 50 :h :hue-param)))
+  (params/build-color-param :s 100 :l 50 :h :hue-param)))
 ```
 
 You can change the speed of the fade by changing the BPM of the metronome stored in the show variable:
