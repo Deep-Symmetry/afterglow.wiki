@@ -34,7 +34,7 @@ The reason you might want to use the explicit creation function is that you can 
 As an example of using these parameters, consider:
 
 ```clojure
-(afterglow.effects.params/build-variable param :key
+(afterglow.effects.params/build-variable-param :key
   :type Number :default 0 :adjust-fn #(* % 2))
 ```
 
