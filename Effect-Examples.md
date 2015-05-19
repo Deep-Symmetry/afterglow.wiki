@@ -15,7 +15,7 @@ Here is one way to create a basic oscillated hue effect which cycles through all
    (params/build-color-param :s 100 :l 50 :h hue-param)))
 ```
 
-> Remember that if aren’t seeing anything when you have assigned color effects to a fixture
+> Remember that if you aren’t seeing anything when after assigning color effects to a fixture
 > to make sure you also have a dimmer effect setting that fixture’s dimmer to some visible level.
 
 You can set up separate metronomes as show variables, so that effect timing can be separate from the main show, which is intended to track the beat of the music. Here we will create a metronome running at 5 beats per minute in a show variable we will call `timer`.
