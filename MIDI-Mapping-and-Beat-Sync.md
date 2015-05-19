@@ -18,7 +18,7 @@ Then I can create a global color cue based on that variable:
 
 ```clojure
 (show/add-function! :color (global-color-cue
-  (params/build-color-param sample-show :s 100 :l 50 :h :knob-1)))
+  (params/build-color-param :s 100 :l 50 :h :knob-1)))
 ```
 
 ### Finding Mapping Details
@@ -123,7 +123,7 @@ An easy way to see how well your show is syncing the beat is to use the metronom
 ```clojure
 (require 'afterglow.effects.fun)
 (show/add-function! :color
-  (afterglow.effects.fun/metronome-cue sample-show (show/all-fixtures)))
+  (afterglow.effects.fun/metronome-cue (show/all-fixtures)))
 ```
 
 Then you can reset the metronome by hitting <kbd>Return</kbd> on the following command, right on the down beat of a track playing through your synchronized gear, and watch how Afterglow tracks tempo changes made by the DJ from then on:
