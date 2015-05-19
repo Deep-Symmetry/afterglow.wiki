@@ -14,8 +14,6 @@ To set the dimmer level of a fixture, use:
 
 This effect finds all the dimmer channels associated with the specified fixtures (there may be multiple, if the fixture has more than one light-emitting head), and assigns them a level. 0 is off, 255 is maximum brightness. If `htp?` is true, uses highest-takes-precedence rules when replacing any earlier or lower-priority effects which attempted to set this particular dimmer in the current rendering cycle. In other words, if an earlier effect chose a higher value, let it win, otherwise use the value this effect wants. If `htp?` is false, this effect will simply overwrite any previous assignments it finds for the dimmers it is controlling. Omitting `htp?` is the same as passing a `true` value.
 
-The `show` parameter is necessary, as in almost all Afterglow functions, to create the cue in the proper show, and access the other attributes of the show.
-
 > If you want your dimmer cue to affect only one head of a fixture, you can pass it just that head,
 > rather than the entire fixture.
 
