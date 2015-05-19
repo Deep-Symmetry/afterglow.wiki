@@ -9,7 +9,8 @@ Oscillators in Afterglow are a flexible way of turning the timing information tr
 Here is one way to create a basic oscillated hue effect which cycles through all colors over one bar of the show metronome:
 
 ```clojure
-(def hue-param (params/build-oscillated-param (oscillators/sawtooth-bar) :max 360))
+(def hue-param (params/build-oscillated-param
+                 (oscillators/sawtooth-bar) :max 360))
 (show/add-function! :color (global-color-cue
    (params/build-color-param :s 100 :l 50 :h hue-param)))
 ```
