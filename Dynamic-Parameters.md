@@ -63,7 +63,7 @@ The keyword parameters `:min`, `:max`, and `:metronome` can themselves be bound 
 
 ## Color Parameters
 
-Color parameters are an extremely way of dynamically assigning color. The basic way to create one is to call:
+Color parameters are an extremely flexible way of dynamically assigning color. The basic way to create one is to call:
 
 ```clojure
 (afterglow.effects.params/build-color-param)
