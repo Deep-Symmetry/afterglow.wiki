@@ -19,7 +19,7 @@ Parameters can get their values from a _show variable_. Any number of values can
 You can then refer to that stored value whenever you are creating a dynamic parameter by simply using the keyword (in this example, `:key`), and the current value stored in the show variable will be used. This is a convenience mechanism, you can also explicitly build a reference to a show variable like this:
 
 ```clojure
-(afterglow.effects.params/build-variable param show :key)
+(afterglow.effects.params/build-variable-param :key)
 ```
 
 The reason you might want to use the explicit creation function is that you can control details about the binding by passing in optional keyword parameters:
@@ -34,7 +34,7 @@ The reason you might want to use the explicit creation function is that you can 
 As an example of using these parameters, consider:
 
 ```clojure
-(afterglow.effects.params/build-variable param show :key
+(afterglow.effects.params/build-variable param :key
   :type Number :default 0 :adjust-fn #(* % 2))
 ```
 
@@ -47,7 +47,7 @@ When you use the keyword shorthand to bind to a show variable in building anothe
 Oscillated parameters vary over time, at a speed controlled by a [[Metronome|metronomes]] (usually the main show metronome, synced to DJ equipment) and so can make the lights appear to be reacting intelligently to the music being played. The timing information produced by the metronome is fed into an [[Oscillator|oscillators]], which determines the shape of the wave that controls its value, and the frequency at which it oscillates, related to beats, bars, or phrases of the underlying metronome. The resulting value can then be scaled to meet the needs of whatever is being generated (a dimmer level, color component, or light rotation). Oscillated parameters are created by calling:
 
 ```clojure
-(afterglow.effects.params/build-oscillated-param show oscillator)
+(afterglow.effects.params/build-oscillated-param oscillator)
 ```
 
 The `oscillator` parameter is an [[oscillator|oscillators]] created by one of the functions in `afterglow.effects.oscillators` which, as described above, determines how to react to the time information provided by the metronome. Additionally, you can supply one of the following optional keyword parameters:
@@ -66,7 +66,7 @@ The keyword parameters `:min`, `:max`, and `:metronome` can themselves be bound 
 Color parameters are an extremely way of dynamically assigning color. The basic way to create one is to call:
 
 ```clojure
-(afterglow.effects.params/build-color-param show)
+(afterglow.effects.params/build-color-param)
 ```
 
 By itself this call would simply return a non-dynamic back color. However, you will use one or more of the following optional keyword parameters to get the dynamic color you want:
@@ -97,3 +97,5 @@ Refer to [[Working with Color|working-with-color]] for a refresher on the meanin
 6. If `adjust-lightness` was supplied, the lightness of the color is adjusted by adding that amount to it, maxing out at 100.0, and bottoming out at 0.0. A lightness of 50.0 allows for a fully saturated color, lightnesses above that start getting whitened, and a lightness of 100.0 is pure white; lightnesses below 50.0 start getting darkened, and a lightness of 0.0 is pure black.
 
 Finally, the result of all this is the color that is returned by the dynamic parameter. Afterglow tries to be as efficient about this as possible, and do as much calculation as it can when the parameter is created. If there are no frame dynamic parameters, it will return a fixed color. But you can easily use frame-dynamic oscillated parameters and get lovely shifting rainbow cues, as shown in the [[effect examples|effect-examples#oscillator-effects]].
+
+For more details, see the [API documentation](http://deepsymmetry.org/afterglow/doc/afterglow.effects.params.html).
