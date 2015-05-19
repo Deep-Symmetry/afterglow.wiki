@@ -9,7 +9,7 @@ Another important category of effects control the [position](#motion-effects) of
 To set the dimmer level of a fixture, use:
 
 ```clojure
-(afterglow.effects.dimmer/dimmer-cue level show fixtures htp?)
+(afterglow.effects.dimmer/dimmer-cue level fixtures htp?)
 ```
 
 This effect finds all the dimmer channels associated with the specified fixtures (there may be multiple, if the fixture has more than one light-emitting head), and assigns them a level. 0 is off, 255 is maximum brightness. If `htp?` is true, uses highest-takes-precedence rules when replacing any earlier or lower-priority effects which attempted to set this particular dimmer in the current rendering cycle. In other words, if an earlier effect chose a higher value, let it win, otherwise use the value this effect wants. If `htp?` is false, this effect will simply overwrite any previous assignments it finds for the dimmers it is controlling. Omitting `htp?` is the same as passing a `true` value.
@@ -31,7 +31,7 @@ In addition to passing in a literal number for the `level` parameter, you can pa
 One of the most common basic effects you will be using to create the looks you want is the color cue. To assign a color to a fixture (which will assign colors to all of the fixture’s heads), or a single head of a fixture, pass the fixture or head to:
 
 ```clojure
-(afterglow.effects.color/color-cue name color show fixtures)
+(afterglow.effects.color/color-cue name color fixtures)
 ```
 
 The `name` parameter is intended to help identify the purpose of the effect, and shows up when examining the created effect. Put something descriptive in there, or use a function like `afterglow.examples/global-color-cue` which builds the cue for you, figuring out a reasonable name in many cases. This parameter may actually go away completely soon, as it is not clear how useful the name is.
@@ -64,4 +64,4 @@ Creates an effect function which flashes the heads of the supplied fixtures one 
 
 ### Sparkle
 
-To be implemented very shortly!
+To be documented shortly!
