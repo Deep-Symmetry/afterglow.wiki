@@ -5,12 +5,11 @@ Lightness). So, if you wanted a cue that shifts back and forth around yellow, an
 ```clojure
 (use 'com.evocomputing.colors)
 (def yellow (create-color "yellow"))
-(def hue-param (params/build-oscillated-param sample-show
+(def hue-param (params/build-oscillated-param
   (oscillators/sine-beat) :min (hue (adjust-hue yellow -5))
                           :max (hue (adjust-hue yellow 5))))
-(show/add-function! sample-show :color
-  (global-color-cue
-    (params/build-color-param sample-show :s 100 :l 50 :h hue-param)))
+(show/add-function! :color (global-color-cue
+  (params/build-color-param sample-show :s 100 :l 50 :h hue-param)))
 ```
 
 You can add lighten it up by changing to something like `:l 70` in the `build-color-param` call, darken it a bunch with `:l 20` or desaturate it a touch with `:s 80`... For more options and ideas, delve into the
