@@ -50,7 +50,7 @@ Oscillated parameters vary over time, at a speed controlled by a [[Metronome|met
 (afterglow.effects.params/build-oscillated-param oscillator)
 ```
 
-The `oscillator` parameter is an [[oscillator|oscillators]] created by one of the functions in `afterglow.effects.oscillators` which, as described above, determines how to react to the time information provided by the metronome. Additionally, you can supply one of the following optional keyword parameters:
+The `oscillator` parameter is an [[oscillator|oscillators]] created by one of the functions in [afterglow.effects.oscillators](http://deepsymmetry.org/afterglow/doc/afterglow.effects.oscillators.html] which, as described above, determines how to react to the time information provided by the metronome. Additionally, you can supply one of the following optional keyword parameters:
 
 | Parameter   | Default   | Purpose 
 |-------------|-----------|---------
