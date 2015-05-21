@@ -78,7 +78,7 @@ If the beats are landing in the right place but the notion of the down beat (bar
 
 The metronome’s tempo (beats per minute) can be determined or changed by calling `metro-bpm`. Without an argument it returns the current BPM, and an argument is used as the new BPM value. The same can be done with the beats per bar (`metro-bpb`) and beats per phrase (`metro-bpp`).
 
-There are a number of other functions which can be called on metronomes and snapshots. The `IMetronome` and `ISnapshot` protocols in `afterglow.rhythm` specify and describe them.
+There are a number of other functions which can be called on metronomes and snapshots. The [IMetronome](http://deepsymmetry.org/afterglow/doc/afterglow.rhythm.html#var-IMetronome) and [ISnapshot](http://deepsymmetry.org/afterglow/doc/afterglow.rhythm.html#var-ISnapshot) protocols in [afterglow.rhythm](http://deepsymmetry.org/afterglow/doc/afterglow.rhythm.html) specify and describe them.
 
 #### Watching Metronomes
 
