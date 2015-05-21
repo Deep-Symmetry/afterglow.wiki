@@ -28,7 +28,7 @@ The metronome starts counting from the moment it was created, and you can ask it
 ; -> "15.1.4"
 ```
 
-For that metronome, the current count was phrase 15, bar 1, beat 4. You can determine those values as individual numbers as well, but you might end up with confusing results because time is moving on while you are calling the individual functions to ask for information, and you might be on a different beat, bar, or phrase for a later call than an earlier one. So the way to start is by asking the Metronome for a _snapshot_ of its state at an instant in time, and then ask the snapshot for the individual pieces of information you want. Afterglow does this when it starts generating a frame of lighting effects, to make sure that all the effects share the same notion of the point at which they are being rendered, and create a consistent look:
+For that metronome, the current count was phrase 15, bar 1, beat 4. You can determine those values as individual numbers as well, but you might end up with confusing results because time is moving on while you are calling the individual functions to ask for information, and you might be on a different beat, bar, or phrase for a later call than an earlier one. So the way to start is by asking the Metronome for a _[snapshot](http://deepsymmetry.org/afterglow/doc/afterglow.rhythm.html#var-ISnapshot)_ of its state at an instant in time, and then ask the snapshot for the individual pieces of information you want. Afterglow does this when it starts generating a frame of lighting effects, to make sure that all the effects share the same notion of the point at which they are being rendered, and create a consistent look:
 
 ```clojure
 (afterglow.rhythm/metro-snapshot (:metronome sample-show))
