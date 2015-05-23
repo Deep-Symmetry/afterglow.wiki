@@ -27,3 +27,5 @@ TODO: Flesh out
 ### Color Assigners
 
 ### Direction Assigners
+
+### Aim Assigners
