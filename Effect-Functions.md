@@ -6,7 +6,7 @@ Another important category of effects control the [position](#motion-effects) of
 
 ##Dimmer Effects
 
-To set the dimmer level of a fixture, use:
+To create an effect that will set the dimmer level of a fixture, use:
 
 ```clojure
 (afterglow.effects.dimmer/dimmer-cue level fixtures htp?)
@@ -26,7 +26,7 @@ In addition to passing in a literal number for the `level` parameter, you can pa
 
 ##Color Effects
 
-One of the most common basic effects you will be using to create the looks you want is the color cue. To assign a color to a fixture (which will assign colors to all of the fixture’s heads), or a single head of a fixture, pass the fixture or head to:
+One of the most common basic effects you will be using to create the looks you want is the color cue. To create an effect that will assign a color to a fixture (which will assign colors to all of the fixture’s heads), or a single head of a fixture, pass the fixture or head to:
 
 ```clojure
 (afterglow.effects.color/color-cue name color fixtures)
@@ -38,14 +38,32 @@ The `color` parameter is where you specify the color to assign to the lights. It
 
 In addition to passing in a literal number for the `color` parameter, you can pass a [[Dynamic Parameter|dynamic-parameters]] whose value depends on a [[Metronome|metronomes]], the physical location or orientation of the head, or a show variable, perhaps [[bound|midi-mapping-and-beat-sync#mapping-a-control-to-a-variable]] to a MIDI control surface. The flexibility offered by [[dynamic color parameters|dynamic-parameters#color-parameters]] is huge, especially when combined with [[oscillated parameters|dynamic-parameters#oscillated-parameters]]. Learning how to effectively leverage these in combination with each other will enable you to create most of the basic lighting looks you need.
 
-The `show` parameter is necessary, as in almost all Afterglow functions, to create the cue in the proper show, and access the other attributes of the show.
-
 > Remember that if aren’t seeing anything when you have assigned color effects to a fixture
 > to make sure you also have a dimmer effect setting that fixture’s dimmer to some visible level.
 
-##Motion Effects
+##Direction Effects
 
-These are not yet implemented.
+Moving-head fixtures can create particularly exciting and dynamic shows. To create an effect that will tell a fixture or head what direction it should be pointing, pass the fixture or head to:
+
+```clojure
+(afterglow.effects.movement/directon-cue name direction fixtures)
+```
+
+The `name` parameter is intended to help identify the purpose of the effect, and shows up when examining the created effect.
+
+The `direction` parameter is where you specify the direction the lights should be pointing. It is a `javax.vector.Vector3d` pointing in the direction the lights should, with respect to the show’s [[frame of reference|show-space]]. An easy way to create one is to call [afterglow.effects.params.build-direction-param](http://deepsymmetry.org/afterglow/doc/afterglow.effects.params.html#var-build-direction-param). This can create static vectors for you, but can also create [[Dynamic Parameter|dynamic-parameters]] whose value depends on a [[Metronome|metronomes]], the physical location or orientation of the head, or a show variable, perhaps [[bound|midi-mapping-and-beat-sync#mapping-a-control-to-a-variable]] to a MIDI control surface. Building dynamic direction parameters with [[oscillated parameters|dynamic-parameters#oscillated-parameters]] can create fascinating motions.
+
+##Aim Effects
+
+These are very similar to [[direction effects|#direction-effects]], except they tell each fixture to aim at a particular point in space, such as an object or person in front of the lighting rig, or perhaps another fixture. To create an effect that will tell a fixture or head what point it should be aiming at, pass the fixture or head to:
+
+```clojure
+(afterglow.effects.movement/aim-cue name target-point fixtures)
+```
+
+The `name` parameter is intended to help identify the purpose of the effect, and shows up when examining the created effect.
+
+The `target-point` parameter is where you specify the point at which the lights should be aiming. It is a `javax.vector.Point3d` identifying a point within the show’s [[frame of reference|show-space]]. An easy way to create one is to call [afterglow.effects.params.build-aim-param](http://deepsymmetry.org/afterglow/doc/afterglow.effects.params.html#var-build-aim-param). This can create static points for you, but can also create [[Dynamic Parameter|dynamic-parameters]] whose value depends on a [[Metronome|metronomes]], the physical location or orientation of the head, or a show variable, perhaps [[bound|midi-mapping-and-beat-sync#mapping-a-control-to-a-variable]] to a control surface. Using a tablet with an OSC or midi interface that lets you drag an aiming point around a map of the stage is one fun possibility.
 
 ##Complex Effects
 
