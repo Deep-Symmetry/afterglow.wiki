@@ -115,7 +115,7 @@ By itself this call would simply return a non-dynamic direction telling fixtures
 | `:z`      | `1`     | The amount the light should point towards the audience
 | `:frame-dynamic`|`true` | Whether the parameter should be calculated at every frame, or just once
 
-Collectively, `x`, `y`, and `z` specify a three-dimensional vector in the light show’s frame of reference telling the lights which direction they should point. The absolute magnitudes of the values are not important, it is their relative sizes that matter. The default of `[0, 0, 1]` means the lights point neither left nor right, neither up nor down, and straight towards the audience. `[1, 0, 0]` would be straight right, `[-1, 0, 0]` straight left, `[0, 1, 0]` straight up, and `[0, 1, -1]` up and away from the audience.
+Collectively, `x`, `y`, and `z` specify a three-dimensional vector in the light show’s frame of reference telling the lights which direction they should point. The absolute magnitudes of the values are not important, it is their relative sizes that matter. The default of `[0, 0, 1]` means the lights point neither left nor right, neither up nor down, and straight towards the audience. `[1, 0, 0]` would be straight right, `[-1, 0, 0]` straight left, `[0, 1, 0]` straight up, and `[0, 1, -1]` up and away from the audience at a 45° angle.
 
 All of these parameters, except for `frame-dynamic`, can themselves be dynamic parameters, such as show [variables](#variable-parameters) (with the convenience shorthand of just passing in the keyword by which the show variable was stored) or [oscillated parameters](#oscillated-parameters). 
 
