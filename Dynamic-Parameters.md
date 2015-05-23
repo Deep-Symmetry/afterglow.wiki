@@ -98,4 +98,27 @@ Refer to [[Working with Color|working-with-color]] for a refresher on the meanin
 
 Finally, the result of all this is the color that is returned by the dynamic parameter. Afterglow tries to be as efficient about this as possible, and do as much calculation as it can when the parameter is created. If there are no frame dynamic parameters, it will return a fixed color. But you can easily use frame-dynamic oscillated parameters and get lovely shifting rainbow cues, as shown in the [[effect examples|effect-examples#oscillator-effects]].
 
+## Direction Parameters
+
+Direction parameters are a way to tell a group of fixtures to point in a particular direction, or move in unison or in a coordinated pattern. The basic way to create one is to call:
+
+```clojure
+(afterglow.effects.params/build-direction-param)
+```
+
+By itself this call would simply return a non-dynamic direction telling fixtures to point directly at the audience. However, you will use one or more of the following optional keyword parameters to get the dynamic color you want:
+
+| Parameter | Default | Purpose 
+|-----------|---------|---------
+| `:x`      | `0`     | The amount the light should point towards audience’s right
+| `:y`      | `0`     | The amount the light should point up
+| `:z`      | `1`     | The amount the light should point towards the audience
+| `:frame-dynamic`|`true` | Whether the parameter should be calculated at every frame, or just once
+
+Collectively, `x`, `y`, and `z` specify a three-dimensional vector in the light show’s frame of reference telling the lights which direction they should point. The absolute magnitudes of the values are not important, it is their relative sizes that matter. The default of `[0, 0, 1]` means the lights point neither left nor right, neither up nor down, and straight towards the audience. `[1, 0, 0]` would be straight right, `[-1, 0, 0]` straight left, `[0, 1, 0]` straight up, and `[0, 1, -1]` up and away from the audience.
+
+All of these parameters, except for `frame-dynamic`, can themselves be dynamic parameters, such as show [variables](#variable-parameters) (with the convenience shorthand of just passing in the keyword by which the show variable was stored) or [oscillated parameters](#oscillated-parameters). 
+
+### Digging Deeper
+
 For more details, see the [API documentation](http://deepsymmetry.org/afterglow/doc/afterglow.effects.params.html).
