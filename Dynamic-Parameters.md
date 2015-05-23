@@ -106,7 +106,7 @@ Direction parameters are a way to tell a group of fixtures to point in a particu
 (afterglow.effects.params/build-direction-param)
 ```
 
-By itself this call would simply return a non-dynamic direction telling fixtures to point directly at the audience. However, you will use one or more of the following optional keyword parameters to get the dynamic color you want:
+By itself this call would simply return a non-dynamic direction telling fixtures to point directly at the audience. However, you will use one or more of the following optional keyword parameters to get the dynamic direction you want:
 
 | Parameter | Default | Purpose 
 |-----------|---------|---------
@@ -115,9 +115,30 @@ By itself this call would simply return a non-dynamic direction telling fixtures
 | `:z`      | `1`     | The amount the light should point towards the audience
 | `:frame-dynamic`|`true` | Whether the parameter should be calculated at every frame, or just once
 
-Collectively, `x`, `y`, and `z` specify a three-dimensional vector in the light show’s frame of reference telling the lights which direction they should point. The absolute magnitudes of the values are not important, it is their relative sizes that matter. The default of `[0, 0, 1]` means the lights point neither left nor right, neither up nor down, and straight towards the audience. `[1, 0, 0]` would be straight right, `[-1, 0, 0]` straight left, `[0, 1, 0]` straight up, and `[0, 1, -1]` up and away from the audience at a 45° angle.
+Collectively, `x`, `y`, and `z` specify a three-dimensional vector in the light show’s [[frame of reference|show-space]] telling the lights which direction they should point. The absolute magnitudes of the values are not important, it is their relative sizes that matter. The default of `[0, 0, 1]` means the lights point neither left nor right, neither up nor down, and straight towards the audience. `[1, 0, 0]` would be straight right, `[-1, 0, 0]` straight left, `[0, 1, 0]` straight up, and `[0, 1, -1]` up and away from the audience at a 45° angle.
 
-All of these parameters, except for `frame-dynamic`, can themselves be dynamic parameters, such as show [variables](#variable-parameters) (with the convenience shorthand of just passing in the keyword by which the show variable was stored) or [oscillated parameters](#oscillated-parameters). 
+All of these parameters, except for `frame-dynamic`, can themselves be dynamic parameters, such as show [variables](#variable-parameters) (with the convenience shorthand of just passing in the keyword by which the show variable was stored) or [oscillated parameters](#oscillated-parameters).
+
+## Aim Parameters
+
+Aim parameters are a way to tell a group of fixtures to aim at a particular point in space, or track something in unison or in a coordinated pattern. The basic way to create one is to call:
+
+```clojure
+(afterglow.effects.params/build-aim-param)
+```
+
+By itself this call would simply return a non-dynamic point telling fixtures to aim directly at a height of zero, centered on the X axis, two meters towards the audience. However, you will use one or more of the following optional keyword parameters to get the dynamic target point you want:
+
+| Parameter | Default | Purpose 
+|-----------|---------|---------
+| `:x`      | `0`     | Where along the X axis the target point is found
+| `:y`      | `0`     | How high up or down the Y axis is the target point
+| `:z`      | `2`     | How far towards or away from the audience is the target point
+| `:frame-dynamic`|`true` | Whether the parameter should be calculated at every frame, or just once
+
+Collectively, `x`, `y`, and `z` specify a three-dimensional point within the light show’s [[frame of reference|show-space]] telling the lights where to aim.
+
+All of these parameters, except for `frame-dynamic`, can themselves be dynamic parameters, such as show [variables](#variable-parameters) (with the convenience shorthand of just passing in the keyword by which the show variable was stored) or [oscillated parameters](#oscillated-parameters).
 
 ### Digging Deeper
 
