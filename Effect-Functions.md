@@ -2,7 +2,7 @@ Effect functions determine what a light or group of lights are doing at a given 
 
 Many effects assign [colors](#color-effects) to lights, which often involves multiple channels. RGB fixtures will use three channels, one each for the red, green, and blue levels which make up the color. Some fixtures add other LED colors, such as amber, white, and even ultraviolet. Other fixtures simply use a rotating color wheel to pick from a fixed set of colors, using a single channel. Regardless of how the color is finally produced, at most stages of effect processing, Afterglow works in terms of the [[color itself|working-with-color]], allowing you to blend, lighten, darken, shift hue, and the like so you can produce interesting looks, without regard to details of fixture implementation. It is only at the [[final rendering stage|the-rendering-loop]] that the color is broken down into channel assignments.
 
-Another important category of effects control the [position](#motion-effects) of moving-head fixtures. These work in terms of a desired 3D attitude, with transformation operations, and at the last stage of rendering, convert that to pan and tilt channel values, with reference to the angle at which the fixture has actually been hung.
+Another important category of effects control the [direction](#direction-effects) of moving-head fixtures. These work in terms of a desired 3D direction vector or [target point](#aim-effects) with respect to the [[show frame of reference|show-space]], and at the last stage of rendering, convert that to pan and tilt channel values, with reference to the angle at which the fixture has actually been hung.
 
 ##Dimmer Effects
 
@@ -55,7 +55,7 @@ The `direction` parameter is where you specify the direction the lights should b
 
 ##Aim Effects
 
-These are very similar to [[direction effects|#direction-effects]], except they tell each fixture to aim at a particular point in space, such as an object or person in front of the lighting rig, or perhaps another fixture. To create an effect that will tell a fixture or head what point it should be aiming at, pass the fixture or head to:
+These are very similar to [direction effects](#direction-effects), except they tell each fixture to aim at a particular point in space, such as an object or person in front of the lighting rig, or perhaps another fixture. To create an effect that will tell a fixture or head what point it should be aiming at, pass the fixture or head to:
 
 ```clojure
 (afterglow.effects.movement/aim-cue name target-point fixtures)
