@@ -131,12 +131,12 @@ By itself this call would simply return a non-dynamic point telling fixtures to 
 
 | Parameter | Default | Purpose 
 |-----------|---------|---------
-| `:x`      | `0`     | Where along the X axis the target point is found
+| `:x`      | `0`     | How many meters along the X axis the target point is found
 | `:y`      | `0`     | How high up or down the Y axis is the target point
 | `:z`      | `2`     | How far towards or away from the audience is the target point
 | `:frame-dynamic`|`true` | Whether the parameter should be calculated at every frame, or just once
 
-Collectively, `x`, `y`, and `z` specify a three-dimensional point within the light show’s [[frame of reference|show-space]] telling the lights where to aim.
+Collectively, `x`, `y`, and `z` specify a three-dimensional point within the light show’s [[frame of reference|show-space]] telling the lights where to aim. If you need to convert inches to meters, which are the standard distance units in Afterglow, you can use [afterglow.transform/inches](http://deepsymmetry.org/afterglow/doc/afterglow.transform.html#var-inches).
 
 All of these parameters, except for `frame-dynamic`, can themselves be dynamic parameters, such as show [variables](#variable-parameters) (with the convenience shorthand of just passing in the keyword by which the show variable was stored) or [oscillated parameters](#oscillated-parameters).
 
