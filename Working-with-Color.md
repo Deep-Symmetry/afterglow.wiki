@@ -8,7 +8,7 @@ Lightness). So, if you wanted a cue that shifts back and forth around yellow, an
 (def hue-param (params/build-oscillated-param
   (oscillators/sine-beat) :min (hue (adjust-hue yellow -5))
                           :max (hue (adjust-hue yellow 5))))
-(show/add-function! :color (global-color-cue
+(show/add-effect! :color (global-color-cue
   (params/build-color-param :s 100 :l 50 :h hue-param)))
 ```
 
