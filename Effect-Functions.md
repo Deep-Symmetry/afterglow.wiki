@@ -4,6 +4,8 @@ Many effects assign [colors](#color-effects) to lights, which often involves mul
 
 Another important category of effects control the [direction](#direction-effects) of moving-head fixtures. These work in terms of a desired 3D direction vector or [target point](#aim-effects) with respect to the [[show frame of reference|show-space]], and at the last stage of rendering, convert that to pan and tilt channel values, with reference to the angle at which the fixture has actually been hung.
 
+You can also conveniently use features which are shared by a number of fixtures, or completely unique to a single fixture, through [function effects](#function-effects), or drop right down to the level of individual DMX channel values with [channel effects](#channel-effects).
+
 ##Dimmer Effects
 
 To create an effect that will set the dimmer level of a fixture, use:
