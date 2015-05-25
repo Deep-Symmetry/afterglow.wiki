@@ -6,7 +6,7 @@ When an afterglow show is running, that is, from when [(show/start!)](http://dee
 @(:statistics *show*)
 ; -> {:total-time 382127, :frames-sent 87769, :average-duration 4.35378}
 ```
-> This tells you how many milliseconds have been spent in the rendering loop while the show is running, how many frames of DMX data have been sent to the show universes, and the average number of milliseconds spent in the rendering loop.
+> This tells you how many milliseconds have been spent in the rendering loop while the show is running, how many frames of DMX data have been sent to the show universes, and the average number of milliseconds spent in the rendering loop. If the duration of a rendering cycle ever exceeds the refresh interval, Afterglow will log a warning that it is unable to keep up with the effects you are trying to run.
 
 When it is time to determine the next set of values to send to the show’s patched fixtures, this is what happens:
 
