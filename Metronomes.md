@@ -86,7 +86,7 @@ To help get a feeling for exactly what your metronome is doing, there is an effe
 
 ```clojure
 (require 'afterglow.effects.fun)
-(show/add-function! :color
+(show/add-effect! :color
   (afterglow.effects.fun/metronome-cue sample-show
     (show/all-fixtures sample-show)))
 ```
@@ -96,7 +96,7 @@ If you want to watch a different metronome, the invocation looks like this:
 ```clojure
 (show/set-variable :my-metro (afterglow.rhythm/metronome 50))
 (require 'afterglow.effects.fun)
-(show/add-function! :color
+(show/add-effect! :color
   (afterglow.effects.fun/metronome-cue sample-show
     (show/all-fixtures) :metronome :my-metro))
 ```
