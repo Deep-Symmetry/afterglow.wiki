@@ -1,4 +1,4 @@
-Effect functions determine what a light or group of lights are doing at a given moment in time. When creating an effect function, you assign one or more [[Fixtures|fixtures]] to it, and it will generate control values for only those fixtures. The fixture channels affected by the effect depend on the kind of effect it is, and are grouped into several primary categories. The simplest kinds of effects apply to a single channel per fixture, or perhaps per head, if the fixture has multiple independent light-emitting heads. A very common single-channel effect is the [dimmer effect](#dimmer-effects).
+Effect functions determine what a light or group of lights are doing at a given moment in time. When creating an effect function, you assign one or more [[Fixtures|fixture-definitions]] to it, and it will generate control values for only those fixtures. The fixture channels affected by the effect depend on the kind of effect it is, and are grouped into several primary categories. The simplest kinds of effects apply to a single channel per fixture, or perhaps per head, if the fixture has multiple independent light-emitting heads. A very common single-channel effect is the [dimmer effect](#dimmer-effects).
 
 Many effects assign [colors](#color-effects) to lights, which often involves multiple channels. RGB fixtures will use three channels, one each for the red, green, and blue levels which make up the color. Some fixtures add other LED colors, such as amber, white, and even ultraviolet. Other fixtures simply use a rotating color wheel to pick from a fixed set of colors, using a single channel. Regardless of how the color is finally produced, at most stages of effect processing, Afterglow works in terms of the [[color itself|working-with-color]], allowing you to blend, lighten, darken, shift hue, and the like so you can produce interesting looks, without regard to details of fixture implementation. It is only at the [[final rendering stage|the-rendering-loop]] that the color is broken down into channel assignments.
 
@@ -64,6 +64,63 @@ These are very similar to [direction effects](#direction-effects), except they t
 The `name` parameter is intended to help identify the purpose of the effect, and shows up when examining the created effect.
 
 The `target-point` parameter is where you specify the point at which the lights should be aiming. It is a `javax.vector.Point3d` identifying a point within the show’s [[frame of reference|show-space]]. An easy way to create one is to call [afterglow.effects.params.build-aim-param](http://deepsymmetry.org/afterglow/doc/afterglow.effects.params.html#var-build-aim-param). This can create static points for you, but can also create [[Dynamic Parameter|dynamic-parameters]] whose value depends on a [[Metronome|metronomes]], the physical location or orientation of the head, or a show variable, perhaps [[bound|midi-mapping-and-beat-sync#mapping-a-control-to-a-variable]] to a control surface. Using a tablet with an OSC or midi interface that lets you drag an aiming point around a map of the stage is one fun possibility.
+
+##Function Effects
+
+Fixtures have a wide variety of different capabilities, often more than would be reasonable to assign a separate DMX channel for each, especially when it does not make sense to activate or control some at the same time. Afterglow can  be told about these in the [[fixture definition|fixture-definitions]], and you can control them using function effects, by specifying the name of the function you want to activate, and a percentage by which you want it activated (representing the value within that function’s valid DMX range that you want Afterglow to send).
+
+For example, many fixtures have a strobe function, which causes them to flash off and on at a particular speed. The following line shows how to cause them all to strobe at their fastest speed:
+
+```clojure
+(show/add-function! :strobe (afterglow.effects.channel/function-cue
+  "Fastest strobe" :strobe 100 (show/all-fixtures)))
+```
+
+With this effect active, any fixture with a `:strobe` function range will be sent the highest value defined for that range, on the channel on which the function exists, causing it to strobe rapidly. Fixtures which lack such a function will be unaffected.
+
+Function effects can be very specific to individual fixtures. For example, the Blizzard Torrent F3 has a pair of gobo wheels; one of them has a gobo that projects something that looks like a fat atom with electrons orbiting it. This projection can be selected, and caused to jiggle back and forth at the mid-range of possible shake speeds, by adding the following effect:
+
+```clojure
+(show/add-function! :gobo-fixed
+  (afterglow.effects.channel/function-cue "Brownian motion?"
+    :gobo-fixed-atom-shake 100 (show/fixtures-named "torrent")))
+```
+
+Depending on how far away the projection is landing, it may be very blurry; focus can be adjusted like so:
+
+```clojure
+(show/add-function! :focus
+  (afterglow.effects.channel/function-cue
+    "focus" :focus 95.5 (show/fixtures-named "torrent")))
+```
+
+The functions available for a fixture, their names, channels, and ranges, are specified by the [[fixture definition|fixture-definitions]], so reading over those can be helpful. (And carefully crafting and testing them is important when defining a new fixture.) Trying to maintain consistency in function naming is valuable in allowing functions to be conveniently applied to groups of different fixtures.
+
+Functions which do not vary in their effect for different DMX values within the legal range are described as `:range :fixed` in the fixture definition; this is currently only used for displaying the interpretation of a fixture setting, you still need to provide a percentage within the range when setting up the function effect.
+
+Fixture definitions can also supply a _scaling function_ for a function definition, which maps input values to the final percentage within the DMX range. This is helpful, for example, to allow strobe settings to be interpreted as approximate Hz values, so fixtures from different manufacturers can be asked to strobe at roughly the same rate for the same function setting. You can view the source of the [Blizzard fixture definitions](http://deepsymmetry.org/afterglow/doc/afterglow.fixtures.blizzard.html) for examples of how this is done, passing the minimum and maximum Hz strobe rates of the actual fixture to create a partial implementation of [afterglow.effects.channel/function-value-scaler](http://deepsymmetry.org/afterglow/doc/afterglow.effects.channel.html#var-function-value-scaler) which is passed the value that the effect is trying to establish, and converts it to a position in that fixture’s range which attempts to approximate that strobing rate.
+
+##Channel Effects
+
+When you just want to send a specific number to a particular DMX channel, you can drop right down to the bottom level with channel effects. For example, to pin the dimmer channel of a group of fixtures to 55, regardless of the setting of the show’s master chain, you could do something like this:
+
+```clojure
+(show/add-function! :blade-dimmers
+  (afterglow.effects.channel/channel-cue "Blade dimmers" 55
+    (afterglow.channels/extract-channels
+      (show/fixtures-named :blade) #(= (:type %) :dimmer))))
+```
+
+Or to look at what actual pan values do to a Torrent, without fancy geometric transformations, as you set values into the show variable named `:pan`:
+
+```clojure
+(show/add-function! :pan-torrent
+  (afterglow.effects.channel/channel-cue
+    "Pan Torrent" (params/build-variable-param :pan)
+    (afterglow.channels/extract-channels
+      (show/fixtures-named :torrent) #(= (:type %) :pan))))
+```
+You will most likely be wanting to do this sort of thing for channel types which Afterglow does not yet have a more sophisticated understanding, and then perhaps you will end up creating a whole new category of effect functions as your experimentation progresses.
 
 ##Complex Effects
 
