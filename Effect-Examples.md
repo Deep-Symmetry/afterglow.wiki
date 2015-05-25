@@ -11,7 +11,7 @@ Here is one way to create a basic oscillated hue effect which cycles through all
 ```clojure
 (def hue-param (params/build-oscillated-param
                  (oscillators/sawtooth-bar) :max 360))
-(show/add-function! :color (global-color-cue
+(show/add-effect! :color (global-color-cue
    (params/build-color-param :s 100 :l 50 :h hue-param)))
 ```
 
@@ -35,7 +35,7 @@ Then we can build an oscillated hue parameter based on that timer, for a nice, g
 Notice the use of the keyword `:timer` to tell `build-oscillated-param` to use the show variable with that name for its `:metronome` keyword parameter. We can do the same thing when building our color effect to use this oscillated hue parameter variable:
 
 ```clojure
-(show/add-function! :color (global-color-cue
+(show/add-effect! :color (global-color-cue
   (params/build-color-param :s 100 :l 50 :h :hue-param)))
 ```
 
@@ -52,4 +52,4 @@ Suddenly it is crazy fast!
 
 Back to a sedate fade.
 
-The [[Effect Functions|effect-functions]] section gives more details about how these functions work.
+The [[Effect Functions|effect-functions]] section gives more details about how these effects work.
