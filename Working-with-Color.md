@@ -14,3 +14,5 @@ Lightness). So, if you wanted a cue that shifts back and forth around yellow, an
 
 You can add lighten it up by changing to something like `:l 70` in the `build-color-param` call, darken it a bunch with `:l 20` or desaturate it a touch with `:s 80`... For more options and ideas, delve into the
 colors library [API documentation](http://deepsymmetry.org/colors/doc/), and the various [[oscillators|oscillators]] that Afterglow makes available to you.
+
+Since working with colors is so fundamental to creating light shows, the mechanism for creating [[dynamic color parameters|Dynamic-Parameters#color-parameters]] is very well developed, and worth getting familiar with.
