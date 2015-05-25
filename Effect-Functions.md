@@ -76,7 +76,7 @@ Fixtures have a wide variety of different capabilities, often more than would be
 For example, many fixtures have a strobe function, which causes them to flash off and on at a particular speed. The following line shows how to cause them all to strobe at their fastest speed:
 
 ```clojure
-(show/add-function! :strobe (afterglow.effects.channel/function-cue
+(show/add-effect! :strobe (afterglow.effects.channel/function-cue
   "Fastest strobe" :strobe 100 (show/all-fixtures)))
 ```
 
@@ -85,7 +85,7 @@ With this effect active, any fixture with a `:strobe` function range will be sen
 Function effects can be very specific to individual fixtures. For example, the Blizzard Torrent F3 has a pair of gobo wheels; one of them has a gobo that projects something that looks like a fat atom with electrons orbiting it. This projection can be selected, and caused to jiggle back and forth at the mid-range of possible shake speeds, by adding the following effect:
 
 ```clojure
-(show/add-function! :gobo-fixed
+(show/add-effect! :gobo-fixed
   (afterglow.effects.channel/function-cue "Brownian motion?"
     :gobo-fixed-atom-shake 100 (show/fixtures-named "torrent")))
 ```
@@ -93,7 +93,7 @@ Function effects can be very specific to individual fixtures. For example, the B
 Depending on how far away the projection is landing, it may be very blurry; focus can be adjusted like so:
 
 ```clojure
-(show/add-function! :focus
+(show/add-effect! :focus
   (afterglow.effects.channel/function-cue
     "focus" :focus 95.5 (show/fixtures-named "torrent")))
 ```
@@ -102,14 +102,14 @@ The functions available for a fixture, their names, channels, and ranges, are sp
 
 Functions which do not vary in their effect for different DMX values within the legal range are described as `:range :fixed` in the fixture definition; this is currently only used for displaying the interpretation of a fixture setting, you still need to provide a percentage within the range when setting up the function effect.
 
-Fixture definitions can also supply a _scaling function_ for a function definition, which maps input values to the final percentage within the DMX range. This is helpful, for example, to allow strobe settings to be interpreted as approximate Hz values, so fixtures from different manufacturers can be asked to strobe at roughly the same rate for the same function setting. You can view the source of the [Blizzard fixture definitions](http://deepsymmetry.org/afterglow/doc/afterglow.fixtures.blizzard.html) for examples of how this is done, passing the minimum and maximum Hz strobe rates of the actual fixture to create a partial implementation of [afterglow.effects.channel/function-value-scaler](http://deepsymmetry.org/afterglow/doc/afterglow.effects.channel.html#var-function-value-scaler) which is passed the value that the effect is trying to establish, and converts it to a position in that fixture’s range which attempts to approximate that strobing rate.
+Fixture definitions can also supply a _scaling function_ for a function specification, which maps input values to the final percentage within the DMX range. This is helpful, for example, to allow strobe settings to be interpreted as approximate Hz values, so fixtures from different manufacturers can be asked to strobe at roughly the same rate for the same function setting. You can view the source of the [Blizzard fixture definitions](http://deepsymmetry.org/afterglow/doc/afterglow.fixtures.blizzard.html) for examples of how this is done, passing the minimum and maximum Hz strobe rates of the actual fixture to create a partial implementation of [afterglow.effects.channel/function-value-scaler](http://deepsymmetry.org/afterglow/doc/afterglow.effects.channel.html#var-function-value-scaler) which is passed the value that the effect is trying to establish, and converts it to a position in that fixture’s range which attempts to approximate that strobing rate.
 
 ##Channel Effects
 
 When you just want to send a specific number to a particular DMX channel, you can drop right down to the bottom level with channel effects. For example, to pin the dimmer channel of a group of fixtures to 55, regardless of the setting of the show’s master chain, you could do something like this:
 
 ```clojure
-(show/add-function! :blade-dimmers
+(show/add-effect! :blade-dimmers
   (afterglow.effects.channel/channel-cue "Blade dimmers" 55
     (afterglow.channels/extract-channels
       (show/fixtures-named :blade) #(= (:type %) :dimmer))))
@@ -118,7 +118,7 @@ When you just want to send a specific number to a particular DMX channel, you ca
 Or to look at what actual pan values do to a Torrent, without fancy geometric transformations, as you set values into the show variable named `:pan`:
 
 ```clojure
-(show/add-function! :pan-torrent
+(show/add-effect! :pan-torrent
   (afterglow.effects.channel/channel-cue
     "Pan Torrent" (params/build-variable-param :pan)
     (afterglow.channels/extract-channels
