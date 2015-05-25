@@ -6,6 +6,8 @@ Another important category of effects control the [direction](#direction-effects
 
 You can also conveniently use features which are shared by a number of fixtures, or completely unique to a single fixture, through [function effects](#function-effects), or drop right down to the level of individual DMX channel values with [channel effects](#channel-effects).
 
+Finally, Afterglow includes some examples of how to build up [special-purpose effects](#complex-effects), which can be fun in themselves, and also serve as templates and inspiration for whole new kinds of effects you create on your own.
+
 ##Dimmer Effects
 
 To create an effect that will set the dimmer level of a fixture, use:
