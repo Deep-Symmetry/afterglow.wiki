@@ -17,7 +17,7 @@ Here is an example of how I can have a knob on one of my MIDI controllers set th
 Then I can create a global color cue based on that variable:
 
 ```clojure
-(show/add-function! :color (global-color-cue
+(show/add-effect! :color (global-color-cue
   (params/build-color-param :s 100 :l 50 :h :knob-1)))
 ```
 
@@ -122,7 +122,7 @@ An easy way to see how well your show is syncing the beat is to use the metronom
 
 ```clojure
 (require 'afterglow.effects.fun)
-(show/add-function! :color
+(show/add-effect! :color
   (afterglow.effects.fun/metronome-cue (show/all-fixtures)))
 ```
 
@@ -147,11 +147,11 @@ As noted above, even when you have a rock solid beat sync with your mixer, you s
 If the metronome flashes start driving you crazy, you can switch back to a static cue,
 
 ```clojure
-(show/add-function! :color blue-cue)
+(show/add-effect! :color blue-cue)
 ```
 
 or even black things out:
 
 ```clojure
-(show/clear-functions!)
+(show/clear-effects!)
 ```
