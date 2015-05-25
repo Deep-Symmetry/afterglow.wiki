@@ -1,5 +1,13 @@
 When an afterglow show is running, that is, from when [(show/start!)](http://deepsymmetry.org/afterglow/doc/afterglow.show.html#var-start.21) has been called, until [(show/stop!)](http://deepsymmetry.org/afterglow/doc/afterglow.show.html#var-stop.21) or [(show/stop-all!)](http://deepsymmetry.org/afterglow/doc/afterglow.show.html#var-stop-all.21) is called, there is a background task scheduled to run many times per second, to calculate the next “frame” of control values to send to the universes controlled by the show, and then send those values. The rate at which this activity is scheduled is determined by the `refresh-interval` value established when the show was [created](http://deepsymmetry.org/afterglow/doc/afterglow.show.html#var-show). If not explicitly set as a parameter to `(show/show)`, an interval of 33⅓ milliseconds is used, causing the lights to be updated thirty times each second. If your DMX interface is running at a different rate, you will want to configure your show to match it, so that you are getting the best results possible without wasting computation on frames that never get seen.
 
+> Once a show has started running, you can get a sense of how heavily it is taxing your hardware by looking at the show’s `:statistics` atom:
+
+```clojure
+@(:statistics *show*)
+; -> {:total-time 382127, :frames-sent 87769, :average-duration 4.3537807}
+```
+> This tells you how many milliseconds have been spent in the rendering loop while the show is running, how many frames of DMX data have been sent to the show universes, and the average number of milliseconds spent in the rendering loop.
+
 When it is time to determine the next set of values to send to the show’s patched fixtures, this is what happens:
 
 1. The first thing Afterglow does is take a [snapshot](http://deepsymmetry.org/afterglow/doc/afterglow.rhythm.html#var-ISnapshot) of the show [metronome](https://github.com/brunchboy/afterglow/wiki/Metronomes) to identify a common point in time for all the effects to use in deciding how they should look. This enables a consistent, coordinated appearance for everything in the frame.
