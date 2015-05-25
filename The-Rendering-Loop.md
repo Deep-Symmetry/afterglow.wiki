@@ -4,7 +4,7 @@ When an afterglow show is running, that is, from when [(show/start!)](http://dee
 
 ```clojure
 @(:statistics *show*)
-; -> {:total-time 382127, :frames-sent 87769, :average-duration 4.3537807}
+; -> {:total-time 382127, :frames-sent 87769, :average-duration 4.35378}
 ```
 > This tells you how many milliseconds have been spent in the rendering loop while the show is running, how many frames of DMX data have been sent to the show universes, and the average number of milliseconds spent in the rendering loop.
 
