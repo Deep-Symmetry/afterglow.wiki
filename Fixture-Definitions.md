@@ -1,0 +1,7 @@
+Fixture definitions tell afterglow what capabilities a given piece of lighting hardware has, and how to control it to get the effects that are being requested.
+
+TODO: Write this page.
+
+- Document how to write them, analyzing examples like the [Blizzard](http://deepsymmetry.org/afterglow/doc/afterglow.fixtures.blizzard.html) definitions, with special attention on how to document default orientations and head positions so the geometry works out.
+
+- Explain how to create function specifications in all their variations, with range helpers, etc., and list naming conventions established so far, so that new fixtures can participate when they have similar capabilities.
