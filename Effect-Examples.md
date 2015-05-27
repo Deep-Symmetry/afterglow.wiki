@@ -52,4 +52,29 @@ Suddenly it is crazy fast!
 
 Back to a sedate fade.
 
+## Spatial Effects
+
+Rather than spreading the rainbow out in time, how about if we spread it physically across the lights in the show, in the form of a rainbow gradient along the X axis?
+
+```clojure
+(def hue-gradient (params/build-spatial-param (show/all-fixtures)
+  (fn [head] (- (:x head) (:min-x @(:dimensions *show*)))) :end 360))
+(show/add-effect! :color (global-color-cue
+  (params/build-color-param :s 100 :l 50 :h hue-gradient) :include-color-wheels true))
+```
+
+> Since this cue is not constantly changing over time, it makes sense to allow fixtures
+> that use color wheels to participate.
+
+That’s pretty! But now that we have both of these interesting concepts, oscillators and spatial gradients, wouldn’t it be nice if we could combine them? Oh, but we can!
+
+```clojure
+(def adjust-param (params/build-oscillated-param (oscillators/sawtooth-bar) :max 360))
+(show/add-effect! :color (global-color-cue
+  (params/build-color-param :s 100 :l 50 :h hue-gradient :adjust-hue adjust-param)))
+```
+
+> Now the rainbow drifts across the whole lighting rig. We left out color wheels this time,
+> since the color is continually shifting.
+
 The [[Effect Functions|effect-functions]] section gives more details about how these effects work.
