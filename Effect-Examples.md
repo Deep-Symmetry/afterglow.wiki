@@ -60,7 +60,8 @@ Rather than spreading the rainbow out in time, how about if we spread it physica
 (def hue-gradient (params/build-spatial-param (show/all-fixtures)
   (fn [head] (- (:x head) (:min-x @(:dimensions *show*)))) :end 360))
 (show/add-effect! :color (global-color-cue
-  (params/build-color-param :s 100 :l 50 :h hue-gradient) :include-color-wheels true))
+  (params/build-color-param :s 100 :l 50 :h hue-gradient)
+                            :include-color-wheels true))
 ```
 
 > Since this cue is not constantly changing over time, it makes sense to allow fixtures
