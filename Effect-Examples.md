@@ -70,8 +70,8 @@ Rather than spreading the rainbow out in time, how about if we spread it physica
 That’s pretty! But now that we have both of these interesting concepts, oscillators and spatial gradients, wouldn’t it be nice if we could combine them? Oh, but we can!
 
 ```clojure
-(def adjust-param (params/build-oscillated-param
-  (oscillators/sawtooth-bar) :max 360))
+(def adjust-param
+  (params/build-oscillated-param (oscillators/sawtooth-bar) :max 360))
 (show/add-effect! :color (global-color-cue
   (params/build-color-param :s 100 :l 50 :h hue-gradient
                             :adjust-hue adjust-param)))
