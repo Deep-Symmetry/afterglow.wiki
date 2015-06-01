@@ -140,6 +140,27 @@ Collectively, `x`, `y`, and `z` specify a three-dimensional point within the lig
 
 All of these parameters, except for `frame-dynamic`, can themselves be dynamic parameters, such as show [variables](#variable-parameters) (with the convenience shorthand of just passing in the keyword by which the show variable was stored) or [oscillated parameters](#oscillated-parameters).
 
+## Spatial Parameters
+
+Spatial parameters allow you to base an effect parameter on the physical arrangement or relationships between fixtures in your light show. The way to create one is to call:
+
+```clojure
+(afterglow.effects.params/build-spatial-param fixtures-or-heads f)
+```
+
+The required parameters are the fixtures and/or heads over which you want this parameter to be calculated, and a function which, when invoked with a fixture or head, returns a number or a dynamic `Number` parameter. The results returned for all included heads will be scaled to fall within a standard range, which defaults to `[0-255]`, but can be adjusted using optional keyword parameters:
+
+| Parameter | Default | Purpose 
+|-----------|---------|---------
+| `:start`  | `0`     | The smallest value this dynamic parameter will hold.
+| `:end`    | `255`   | The largest value this dynamic parameter will hold.
+| `:frame-dynamic`| n/a | Whether the parameter should be calculated at every frame, or just once.
+
+
+All of these parameters, except for `frame-dynamic`, can themselves be dynamic parameters, such as show [variables](#variable-parameters) (with the convenience shorthand of just passing in the keyword by which the show variable was stored) or [oscillated parameters](#oscillated-parameters). If `frame-dynamic` is not explicitly set, the spatial parameter will be frame dynamic if either `start` or `end` is frame-dynamic.
+
+Useful things that `f` can do include calculating the distance of the head from some point, either in 3D or along an axis, its angle from some line, and so on. These can allow the creation of lighting gradients across all or part of a show. Spatial parameters make excellent building blocks for [color](#color-parameters), [direction](#direction-parameters) and [aim](#aim-parameters) parameters, as shown in the [[effect examples|effect-examples#spatial-parameters]].
+
 ### Digging Deeper
 
 For more details, see the [API documentation](http://deepsymmetry.org/afterglow/doc/afterglow.effects.params.html).
