@@ -4,4 +4,4 @@ Afterglow is a functional lighting controller, written in [Clojure](http://cloju
 
 ### What is this Wiki?
 
-This started out as the place the Afterglow documentation was developed. That has now been moved into the [main project](https://github.com/brunchboy/afterglow/#documentation), freeing up the wiki as a place for community discussion, [[questions]], ideas, sharing of effects, and whatever else people might dream up. So please, join the conversation! Edit a page, and if there isn't yet a page covering what you want to talk about, create it!
+This started out as the place the Afterglow documentation was developed. That has now been moved into the [main project](https://github.com/brunchboy/afterglow/#documentation), freeing up the wiki as a place for community discussion, [[questions]], [[ideas]], sharing of [[effects]], and whatever else people might dream up. So please, join the conversation! Edit a page, and if there isn't yet a page covering what you want to talk about, create it!
