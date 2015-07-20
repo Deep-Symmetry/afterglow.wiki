@@ -1,0 +1,1 @@
+Afterglow © 2015 [Deep Symmetry, LLC], released under the [Eclipse Public License 1.0](http://opensource.org/licenses/eclipse-1.0.php). [Online Documentation](https://github.com/brunchboy/afterglow/blob/master/doc/README.adoc#afterglow-documentation).
