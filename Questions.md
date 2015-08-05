@@ -33,6 +33,16 @@ If, for some reason, you have `olad` configured to listen to a port other than i
 
 If you need to change only the port, because you are running `olad` locally but on a nonstandard port, simply omit the line which sets `olad-host`.
 
+### MIDI from Java on the Mac
+
+Unfortunately, there are some long-standing bugs in the Java MIDI implementation on the Mac, and Oracle has continued to kick the problem down the road. The most serious issue is that System Exclusive messages do not work at all, which means that there is no way to update the text display on the Ableton Push controller, making the Afterglow binding for it far less useful.
+
+That particular problem can be fixed by installing the [Humatic MMJ](http://www.humatic.de/htools/mmj.htm) MIDI driver. Even though their web page optimistically thought in 2009 that their driver was no longer needed, that is sadly still not true in 2015.
+
+Place the downloaded `mmj.jar` in your `/Library/Java/Extensions/` folder before starting Afterglow, and it will be loaded and used for communicating with the Ableton Push.
+
+The MMJ implementation has fallen behind OS releases, and no longer supports hot-plugging of MIDI devices. So you will need to have all MIDI controllers that you want to use with Afterglow connected before you start it. We may end up writing our own updated version of something like MMJ to solve this, because our efforts to contact Humatic have so far failed, but it will take a few weeks of tedious JNI coding, and so far other aspects of Afterglow development have seemed much more interesting and pressing. If anyone wants to tackle this issue, or knows how to get in touch with Humatic, we would love it.
+
 ## Defining Fixtures
 
 ## Patching Fixtures into Shows
