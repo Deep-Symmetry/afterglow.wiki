@@ -33,6 +33,8 @@ If, for some reason, you have `olad` configured to listen to a port other than i
 
 If you need to change only the port, because you are running `olad` locally but on a nonstandard port, simply omit the line which sets `olad-host`.
 
+> I don't have any Windows machines to test this stuff on, so if anyone succeeds at getting Afterglow up and running in a configuration like this, please share details about your efforts, and correct anything that may be wrong in these instructions.
+
 ### MIDI from Java on the Mac
 
 Unfortunately, there are some long-standing bugs in the Java MIDI implementation on the Mac, and Oracle has continued to kick the problem down the road. The most serious issue is that System Exclusive messages do not work at all, which means that there is no way to update the text display on the Ableton Push controller, making the Afterglow binding for it far less useful.
