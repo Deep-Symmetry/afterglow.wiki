@@ -6,7 +6,7 @@ If you are having trouble getting started, or with any aspect of Afterglow, plea
 
 It wasn't until well after the first couple releases of Afterglow that I noticed that there is not yet a Windows port of the Open Lighting Architecture. That possibility never occurred to me; I am so used to the Mac being late to the porting party.
 
-All is not lost, however. Even though Afterglow was designed with the idea that it would be talking to a local OLA daemon, and that remains the most efficient option, you do not need to port OLA to windows yourself, or wait for someone to do that. The next release of Afterglow will support some new configuration options to let you run OLA on a different host (current builds of the `master` branch already do). You can follow the Open Lighting Architecture's guidelines for how to work with it in Windows. There are three choices:
+All is not lost, however. Even though Afterglow was designed with the idea that it would be talking to a local OLA daemon, and that remains the most efficient option, you do not need to port OLA to windows yourself, or wait for someone to do that. Afterglow now supports configuration options to let you run OLA on a different host. You can follow the Open Lighting Architecture's guidelines for how to work with it in Windows. There are three choices:
 
 1. Run OLA in a [virtual machine](http://opendmx.net/index.php/OLA_on_Windows_with_VMWare). This is probably the fastest way to get started, but will not give you ideal performance, and may have issues communicating with USB DMX interfaces, so a more practical and supported choice is to:
 
