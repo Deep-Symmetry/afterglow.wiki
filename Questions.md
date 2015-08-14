@@ -47,6 +47,8 @@ The MMJ implementation has fallen behind OS releases, and no longer supports hot
 
 ## Defining Fixtures
 
+If you are working on a fixture definition and looking for help, try pasting your efforts so far here. And once it is working great, definitely put it here so we can add it to Afterglow (or submit it as a [Pull Request](https://github.com/brunchboy/afterglow/pulls) if you know how to put one together, to be even more helpful).
+
 ## Patching Fixtures into Shows
 
 ## Creating Cues
