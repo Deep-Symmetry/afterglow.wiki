@@ -49,6 +49,8 @@ The MMJ implementation has fallen behind OS releases, and no longer supports hot
 
 If you are working on a fixture definition and looking for help, try pasting your efforts so far here. And once it is working great, definitely put it here so we can add it to Afterglow (or submit it as a [Pull Request](https://github.com/brunchboy/afterglow/pulls) if you know how to put one together, to be even more helpful).
 
+> :star2: Note that as of version 0.1.3, Afterglow can [translate](https://github.com/brunchboy/afterglow/blob/master/doc/fixture_definitions.adoc#translating-qlc-fixture-definitions) fixture definitions from [QLC+](http://www.qlcplus.org), which has a whole bunch of them. This could get you most of the way there if your fixture is supported by QLC+!
+
 ## Patching Fixtures into Shows
 
 ## Creating Cues
