@@ -51,6 +51,34 @@ If you are working on a fixture definition and looking for help, try pasting you
 
 > :star2: Note that as of version 0.1.3, Afterglow can [translate](https://github.com/brunchboy/afterglow/blob/master/doc/fixture_definitions.adoc#translating-qlc-fixture-definitions) fixture definitions from [QLC+](http://www.qlcplus.org), which has a whole bunch of them. This could get you most of the way there if your fixture is supported by QLC+!
 
+### A simple RGB fixture
+
+[dandaka](https://github.com/dandaka) asked in [Issue #5](https://github.com/brunchboy/afterglow/issues/5) for some help in mapping a fixture of his:
+
+> For example, I have RGB LED light on universe 1 on 1,2,3 DMX channels.
+
+This will be a common kind of request: Unfortunately, every fixture is completely different, so there is no way we can include examples of how to work with fixtures you actually have, unless you are incredibly lucky. As time goes on, we will include examples of more and more fixtures, but it also helps that we can now translate the hundreds of fixture definitions that exist for QLC+. The code in [american-dj.clj](https://github.com/brunchboy/afterglow/blob/master/src/afterglow/fixtures/american_dj.clj), [blizzard.clj](https://github.com/brunchboy/afterglow/blob/master/src/afterglow/fixtures/blizzard.clj) and [chauvet.clj](https://github.com/brunchboy/afterglow/blob/master/src/afterglow/fixtures/chauvet.clj) are examples of fixture definitions for the lights that I have here or have had access to so far in clubs nearby. Some of them are pretty complex, but by comparing the Clojure code to the DMX charts in the manuals (linked in the source code where available), hopefully they can help show how it is done.
+
+The Chauvet file has some of the simplest fixture definitions in it. The [Geyser RGB fogger](https://github.com/brunchboy/afterglow/blob/master/src/afterglow/fixtures/chauvet.clj#L55-L75) might be the best starting point for this question: even though it has a few extra channels, we can use it as an example, since its red, green, and blue channels are easy to see. If your light really only has a red, green, and blue dimmer channel, it could look something like the following (I will call it `my-rgb` since you did not tell me the brand or name, and note that I am typing this right into the browser, so the code may well have mistakes):
+
+```clojure
+(defn my-rgb
+  "A simple RGB light"
+  []
+  {:channels [(chan/color 1 :red)
+              (chan/color 2 :green)
+              (chan/color 3 :blue)]
+   :name "Simple RGB"})
+```
+
+If that is the correct set of channels, and the correct order for them, once you have loaded this function definition, you can patch it into your show universe 1 at DMX address 1, giving it the identifier `:rgb-1` as follows:
+
+```clojure
+(show/patch-fixture! :rgb-1 (my-rgb) 1 1)
+```
+
+Now, if this light has additional channels, or perhaps different modes which add channels, let me know and we can talk about how to extend the fixture definition to include them as well.
+
 ## Patching Fixtures into Shows
 
 ## Creating Cues
