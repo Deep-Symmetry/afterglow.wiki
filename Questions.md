@@ -41,9 +41,11 @@ Unfortunately, there are some long-standing bugs in the Java MIDI implementation
 
 Both of these problems can be fixed by installing the [CoreMIDI4J](https://github.com/DerekCook/CoreMidi4J) driver, as long as you are using Java 7 or later. Download the [archive](https://github.com/DerekCook/CoreMidi4J/raw/master/CoreMIDI4J/Build/Release/CoreMidi4J.zip), expand it, and place both `CoreMIDI4J.jar` and `libCoreMidi4J.dylib` in your `/Library/Java/Extensions/` folder before starting Afterglow, and it will be loaded and used for communicating with MIDI devices, allowing you to properly control the Push display, and connect and remove devices without having to shut down and restart Afterglow. CoreMIDI4J is in early release right now, and the developer of Afterglow has been helping finish and test it. It is already the best answer for working with MIDI in Java on the Mac, and we expect it to get even better over time. And since it is open source, others will be able to fix it in the future if its current developers are unavailable.
 
-If you need to work with Java 6, you can use the [Humatic MMJ](http://www.humatic.de/htools/mmj.htm) MIDI driver. Even though their web page optimistically thought in 2009 that their driver was no longer needed, that is sadly still not true in 2016 if you can't use CoreMIDI4J. Place the downloaded `mmj.jar` and `libmmj.jnilib` in your `/Library/Java/Extensions/` folder before starting Afterglow, and it will be loaded and used for communicating with the Ableton Push.
+#### What about Java 6?
 
-> The MMJ implementation has fallen behind OS releases, and no longer supports hot-plugging of MIDI devices. So you will need to have all MIDI controllers that you want to use with Afterglow connected before you start it.
+If you need to work with Java 6 on the Mac, for example in Max/MSP, you can use the [Humatic MMJ](http://www.humatic.de/htools/mmj.htm) MIDI driver. Even though their web page optimistically thought in 2009 that their driver was no longer needed, that is sadly still not true in 2016 if you can’t use CoreMIDI4J. Place the downloaded `mmj.jar` and `libmmj.jnilib` in your `/Library/Java/Extensions/` folder before starting Afterglow, and it will be loaded and used for communicating with the Ableton Push.
+
+> The MMJ implementation has fallen behind OS releases, and no longer supports hot-plugging of MIDI devices. So you will need to have all MIDI controllers that you want to use with Afterglow connected before you start it. If you can use Java 7 or later, you are much better off with the current, supported CoreMIDI4J solution.
 
 ## Defining Fixtures
 
