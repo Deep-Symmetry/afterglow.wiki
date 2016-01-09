@@ -49,6 +49,8 @@ If you need to work with Java 6 on the Mac, for example in Max/MSP, you can use 
 
 > The MMJ implementation has fallen behind OS releases, and no longer supports hot-plugging of MIDI devices. So you will need to have all MIDI controllers that you want to use with Afterglow connected before you start it. If you can use Java 7 or later, you are much better off with the current, supported CoreMIDI4J solution.
 
+If you need to work both with Max/MSP and more modern Java MIDI environments, you can install both MMJ and CoreMIDI4J, and Afterglow will use the best option it can find. But if you have no need to work in a Java 6 environment, it is slightly more efficient to avoid installing MMJ (or remove it, if you have already installed it).
+
 ## Defining Fixtures
 
 If you are working on a fixture definition and looking for help, try pasting your efforts so far here. And once it is working great, definitely put it here so we can add it to Afterglow (or submit it as a [Pull Request](https://github.com/brunchboy/afterglow/pulls) if you know how to put one together, to be even more helpful).
