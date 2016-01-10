@@ -1,4 +1,4 @@
-If you are having trouble getting started, or with any aspect of Afterglow, please edit this page and ask questions here. (If you aren’t seeing a response, you can also email the [author](mailto:james@deepsymmetry.org), but starting here might help others in the future.) As categories of questions reveal deficiencies in the main documentation, that will also evolve and improve.
+If you are having trouble getting started, or with any aspect of Afterglow, please edit this page and ask questions on the [Gitter chat](https://gitter.im/brunchboy/afterglow) or here. (If you aren’t seeing a response, you can also email the [author](mailto:james@deepsymmetry.org), but starting here might help others in the future.) As categories of questions reveal deficiencies in the main documentation, that will also evolve and improve.
 
 ## Getting Started
 
