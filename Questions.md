@@ -35,6 +35,21 @@ If you need to change only the port, because you are running `olad` locally but 
 
 > I don't have any Windows machines to test this stuff on, so if anyone succeeds at getting Afterglow up and running in a configuration like this, please share details about your efforts, and correct anything that may be wrong in these instructions.
 
+### MIDI from Java on Linux
+
+Linux users will have to load the `snd-virmidi` kernel module in order to have virtual loop-back MIDI ports available allowing to connect afterglow with any other MIDI-capable software.
+
+The module can be loaded temporarily from the console
+```
+sudo modprobe snd-virmidi
+```
+
+To always have `snd-virmidi` loaded on boot you may create a file `/etc/modules-load.d/snd-virmidi.conf`:
+```
+# Load snd-virmidi.ko at boot
+snd-virmidi
+```
+
 ### MIDI from Java on the Mac
 
 Unfortunately, there are some long-standing bugs in the Java MIDI implementation on the Mac, and Oracle has continued to kick the problem down the road. The most serious issue is that System Exclusive messages do not work at all, which means that there is no way to update the text display on the Ableton Push controller, making the Afterglow binding for it far less useful. Another frustrating limitation is that there is no way to communicate with devices that were not already connected to your system when you launched Afterglow.
